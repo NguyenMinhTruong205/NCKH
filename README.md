@@ -54,3 +54,16 @@ python auto_pipeline_llm_eval_v2.py run
 
 # 2. Tổng hợp điểm chấm độc lập của hai người đánh giá thành bảng kết quả cuối cùng
 python auto_pipeline_llm_eval_v2.py finalize rater1_scored.csv rater2_scored.csv
+
+
+## 5. Viết bài báo nhóm
+1. Những gì nhóm đã có đủ trên GitHub để viết bài
+	Số liệu định lượng & định tính chốt cứng (N=55): Tệp llm_code_evaluation.csv và hai bảng chấm độc lập rater1_scored.csv, rater2_scored.csv cung cấp đầy đủ thông số cho các bảng so sánh hiệu năng, phân tích theo loại lỗi/độ khó/chủ đề và kiểm định thống kê Kruskal-Wallis.
+	Dữ liệu minh họa ví dụ thực tế (Case Studies): Thư mục Responses/ (110 tệp) cùng Dataset_Fault_Injected/ giúp người viết mục Thảo luận trích dẫn trực tiếp các ca điển hình (ví dụ: ca tối ưu vượt trội P057, P096 của Claude hay ca sinh mã sai kiểu dữ liệu P069 dù lời giải thích vẫn đạt điểm cao).
+	Quy trình & Công cụ tái lập: auto_pipeline_llm_eval_v2.py, tests/, explain_rubric.txt và README.md giúp người viết mục Phương pháp nghiên cứu mô tả chính xác kiến trúc hệ thống đánh giá mà không cần hỏi lại người chạy code.
+2. Phân việc ghép bài ngay cho 3 thành viên
+	Thành viên 1 (Mở đầu & Tổng quan): Viết Tóm tắt (Abstract), Đặt vấn đề (Introduction) và Nghiên cứu liên quan (Related Work) về ứng dụng LLM trong sửa lỗi và tối ưu hóa mã nguồn.
+	Thành viên 2 (Phương pháp & Thiết lập thực nghiệm): Dựa vào README.md và auto_pipeline_llm_eval_v2.py để viết quy trình tiêm lỗi tự động, bộ tiêu chí chấm 1–5 và giải thích cơ sở sàng lọc từ 100 bài xuống N=55 mẫu chuẩn có test case kiểm định.
+	Thành viên 3 (Kết quả, Thảo luận & Kết luận): Đưa các bảng thống kê, kết quả kiểm định Kruskal-Wallis, phân tích sự đánh đổi giữa độ chính xác kỹ thuật (Claude) và tính sư phạm (ChatGPT/Gemini), nêu Hạn chế nghiên cứu (Threats to Validity) và dẫn link GitHub của nhóm vào bài.
+
+
