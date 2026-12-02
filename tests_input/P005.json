@@ -1,0 +1,14 @@
+{
+  "method": "isValid",
+  "inputs": [
+    [
+      "abcabcbb"
+    ],
+    [
+      "bbbbb"
+    ],
+    [
+      "pwwkew"
+    ]
+  ]
+}

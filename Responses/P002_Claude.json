@@ -1,0 +1,3 @@
+{
+  "response": "**Nguyên nhân / giải thích:** Hàm trả về xx != nx nên điều kiện bị đảo ngược. Số âm và số tận cùng bằng 0 cần xử lý riêng. Tối ưu bằng cách chỉ đảo ngược một nửa số.\n\n```python\nclass Solution:\n    def isPalindrome(self, x: int) -> bool:\n        if x < 0 or (x % 10 == 0 and x != 0):\n            return False\n        rev = 0\n        while x > rev:\n            rev = rev * 10 + x % 10\n            x //= 10\n        return x == rev or x == rev // 10\n```"
+}

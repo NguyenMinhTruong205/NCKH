@@ -1,0 +1,1 @@
+{"method": "titleToNumber", "inputs": [["abcabcbb"], ["bbbbb"], ["pwwkew"]], "expected": [275984422722, 16158670, 596436493]}

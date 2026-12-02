@@ -1,0 +1,14 @@
+{
+  "method": "reverseBits",
+  "inputs": [
+    [
+      5
+    ],
+    [
+      2
+    ],
+    [
+      9
+    ]
+  ]
+}

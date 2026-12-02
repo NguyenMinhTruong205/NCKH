@@ -1,0 +1,1 @@
+{"method": "convert", "inputs": [["abcabcbb", 5], ["bbbbb", 2], ["pwwkew", 9]], "expected": ["abbcbacb", "bbbbb", "pwwkew"]}

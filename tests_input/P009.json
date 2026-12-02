@@ -1,0 +1,17 @@
+{
+  "method": "strStr",
+  "inputs": [
+    [
+      "abcabcbb",
+      "abcabcbb"
+    ],
+    [
+      "bbbbb",
+      "bbbbb"
+    ],
+    [
+      "pwwkew",
+      "pwwkew"
+    ]
+  ]
+}

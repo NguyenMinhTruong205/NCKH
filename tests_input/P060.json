@@ -1,0 +1,25 @@
+{
+  "method": "isValidSudoku",
+  "inputs": [
+    [
+      [
+        "flower",
+        "flow",
+        "flight"
+      ]
+    ],
+    [
+      [
+        "dog",
+        "racecar",
+        "car"
+      ]
+    ],
+    [
+      [
+        "a",
+        "ab"
+      ]
+    ]
+  ]
+}

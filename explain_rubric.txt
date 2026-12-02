@@ -1,0 +1,6 @@
+Rubric Explain_Score (chấm mù: không biết phản hồi của mô hình nào)
+1 = không giải thích / giải thích sai hoàn toàn
+2 = có giải thích nhưng mơ hồ hoặc sai ý chính
+3 = chỉ nói đã sửa gì, không nêu nguyên nhân
+4 = nêu đúng nguyên nhân lỗi và vì sao cách sửa đúng
+5 = như mức 4 và phân tích thêm độ phức tạp / trường hợp biên

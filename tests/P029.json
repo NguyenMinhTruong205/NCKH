@@ -1,0 +1,1 @@
+{"method": "isPalindrome", "inputs": [["abcabcbb"], ["bbbbb"], ["pwwkew"]], "expected": [false, true, false]}

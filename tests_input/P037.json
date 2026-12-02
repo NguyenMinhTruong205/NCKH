@@ -1,0 +1,14 @@
+{
+  "method": "titleToNumber",
+  "inputs": [
+    [
+      "abcabcbb"
+    ],
+    [
+      "bbbbb"
+    ],
+    [
+      "pwwkew"
+    ]
+  ]
+}

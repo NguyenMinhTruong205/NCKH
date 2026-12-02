@@ -1,0 +1,1404 @@
+﻿Sample_ID,Response_Text,Explain_Score
+S000,"### Phân tích và sửa lỗi (P048 - Integer to Roman)
+
+1. **Nguyên nhân lỗi / vấn đề hiệu năng:**
+   - **Mã rác gây chậm (`Suboptimal Code`):** Hàm `_slow_helper(400)` chạy vòng lặp lồng nhau vô ích.
+   - **Thuật toán rườm rà:** Tách từng chữ số vào mảng bằng `vals.insert(0, curr)` (tốn $O(d^2)$) rồi dùng nhiều vòng lặp lồng nhau để dò tìm hiệu hai ký tự La Mã và chèn ngược lại vào mảng `vals`.
+
+2. **Tối ưu độ phức tạp:**
+   - Sử dụng **Thuật toán tham lam (Greedy)** với bảng ánh xạ đầy đủ 13 giá trị La Mã (bao gồm cả các trường hợp trừ như `900: ""CM""`, `400: ""CD""`, `90: ""XC""`, `40: ""XL""`, `9: ""IX""`, `4: ""IV""`) sắp xếp từ lớn đến nhỏ.
+   - **Độ phức tạp sau tối ưu:** Thời gian $O(1)$ (vì giá trị đầu vào tối đa là 3999, vòng lặp thực hiện tối đa 13 lần), không gian $O(1)$.
+
+```python
+class Solution:
+    def intToRoman(self, num: int) -> str:
+        val_to_roman = [
+            (1000, ""M""), (900, ""CM""), (500, ""D""), (400, ""CD""),
+            (100, ""C""), (90, ""XC""), (50, ""L""), (40, ""XL""),
+            (10, ""X""), (9, ""IX""), (5, ""V""), (4, ""IV""), (1, ""I"")
+        ]
+        res = []
+        for val, symbol in val_to_roman:
+            if num == 0:
+                break
+            count, num = divmod(num, val)
+            res.append(symbol * count)
+        return """".join(res)
+```",5
+S001,"**Nguyên nhân / giải thích:** Xóa _slow_helper() và toàn bộ code comment thừa. Dùng ngăn xếp tăng dần, một lượt duyệt với sentinel 0 ở cuối, O(n).
+
+```python
+from typing import List
+
+class Solution:
+    def largestRectangleArea(self, heights: List[int]) -> int:
+        stack = []  # (vị trí bắt đầu, chiều cao)
+        best = 0
+        for i, h in enumerate(heights + [0]):
+            start = i
+            while stack and stack[-1][1] >= h:
+                s, hh = stack.pop()
+                best = max(best, hh * (i - s))
+                start = s
+            stack.append((start, h))
+        return best
+```",4
+S002,"**Nguyên nhân / giải thích:** Lỗi chính là _slow_helper() làm chậm chương trình, cần xóa. Phần duyệt xoắn ốc đúng và O(m*n), thêm guard cho ma trận rỗng.
+
+```python
+from typing import List
+
+class Solution:
+    def spiralOrder(self, matrix: List[List[int]]) -> List[int]:
+        if not matrix or not matrix[0]:
+            return []
+        m = len(matrix)
+        n = len(matrix[0])
+        k = 2 * min(m, n)
+        dx = [0, 1, 0, -1]
+        dy = [1, 0, -1, 0]
+        x, y = 0, -1
+        res = []
+        for d in range(k):
+            for _ in range(n):
+                x += dx[d % 4]
+                y += dy[d % 4]
+                res.append(matrix[x][y])
+            m, n = n, m - 1
+        return res
+```",4
+S003,"**Nguyên nhân / giải thích:** Xóa _slow_helper() lãng phí thời gian. Phần XOR đã O(n), viết gọn bằng reduce.
+
+```python
+from typing import List
+from functools import reduce
+from operator import xor
+
+class Solution:
+    def singleNumber(self, nums: List[int]) -> int:
+        return reduce(xor, nums)
+```",4
+S004,"**Nguyên nhân / giải thích:** Thiếu dấu ':' sau class Solution.
+
+```python
+class Solution:
+    def titleToNumber(self, columnTitle: str) -> int:
+        total = 0
+        for c in columnTitle:
+            total = 26 * total + ord(c) - ord('A') + 1
+        return total
+```",3
+S005,"**Nguyên nhân / giải thích:** Thiếu dấu ':' sau class Solution.
+
+```python
+from typing import List
+
+class Solution:
+    def generateMatrix(self, n: int) -> List[List[int]]:
+        res = [[0 for _ in range(n)] for _ in range(n)]
+        m = n
+        p = 1
+        k = 2 * min(m, n)
+        dx = [0, 1, 0, -1]
+        dy = [1, 0, -1, 0]
+        x, y = 0, -1
+        for d in range(k):
+            for _ in range(n):
+                x += dx[d % 4]
+                y += dy[d % 4]
+                res[x][y] = p
+                p += 1
+            m, n = n, m - 1
+        return res
+```",3
+S006,"**Nguyên nhân / giải thích:** Thiếu dấu ':' sau class Solution. Cách cũ O(n*k), tối ưu bằng cửa sổ trượt theo từng độ lệch 0..wl-1, khoảng O(n*wl).
+
+```python
+from collections import Counter
+from typing import List
+
+class Solution:
+    def findSubstring(self, s: str, words: List[str]) -> List[int]:
+        n = len(s)
+        if not s or not words:
+            return []
+        k = len(words)
+        wl = len(words[0])
+        if n < k * wl:
+            return []
+        need = Counter(words)
+        res = []
+        for off in range(wl):
+            left = off
+            count = 0
+            seen = Counter()
+            for right in range(off, n - wl + 1, wl):
+                w = s[right:right + wl]
+                if w in need:
+                    seen[w] += 1
+                    count += 1
+                    while seen[w] > need[w]:
+                        lw = s[left:left + wl]
+                        seen[lw] -= 1
+                        count -= 1
+                        left += wl
+                    if count == k:
+                        res.append(left)
+                        lw = s[left:left + wl]
+                        seen[lw] -= 1
+                        count -= 1
+                        left += wl
+                else:
+                    seen.clear()
+                    count = 0
+                    left = right + wl
+        return res
+```",4
+S007,"### Phân tích và sửa lỗi (P099 - Distinct Subsequences)
+
+1. **Nguyên nhân lỗi / vấn đề hiệu năng:**
+   - **Mã rác gây chậm (`Suboptimal Code`):** Hàm `_slow_helper(400)` chạy vòng lặp lồng nhau vô ích và `from collections import defaultdict` được import nhưng không sử dụng.
+   - **Tốn bộ nhớ không cần thiết:** Sử dụng bảng quy hoạch động 2 chiều `dp` kích thước $(m + 1) 	imes (n + 1)$ tốn $O(m \cdot n)$ bộ nhớ.
+
+2. **Tối ưu độ phức tạp:**
+   - Tối ưu quy hoạch động về **mảng 1 chiều** `dp` kích thước `m + 1`, duyệt `s` từ trái sang phải và duyệt ngược `t` từ phải sang trái để cập nhật tại chỗ mà không làm ghi đè giá trị của bước trước. Ngoài ra kiểm tra sớm nếu `n < m` thì trả về `0`.
+   - **Độ phức tạp sau tối ưu:** Thời gian $O(m \cdot n)$, giảm không gian bộ nhớ từ $O(m \cdot n)$ xuống $O(m)$.
+
+```python
+class Solution:
+    def numDistinct(self, s: str, t: str) -> int:
+        n, m = len(s), len(t)
+        if n < m:
+            return 0
+            
+        dp = [0] * (m + 1)
+        dp[0] = 1
+        
+        for char_s in s:
+            for j in range(m, 0, -1):
+                if char_s == t[j - 1]:
+                    dp[j] += dp[j - 1]
+                    
+        return dp[m]
+```",5
+S008,"### Phân tích và sửa lỗi (P086 - Longest Valid Parentheses)
+
+1. **Nguyên nhân lỗi:**
+   - **Lỗi logic kiểm tra độ dài ngăn xếp (`LogicError`):** Sau khi thực hiện `stack.pop()`, điều kiện kiểm tra là `if len(stack) >= 0:`. Vì độ dài của một danh sách luôn lớn hơn hoặc bằng `0`, nhánh `else: stack.append(i)` **không bao giờ được thực thi**. Khi `stack` rỗng (gặp dấu `)` dư thừa), biểu thức `stack[-1]` ở dòng `mlen = max(mlen, i - stack[-1])` sẽ gây lỗi `IndexError: list index out of range`. Điều kiện đúng phải là `if len(stack) > 0:`.
+
+2. **Tối ưu độ phức tạp:**
+   - **Cách tối ưu không gian:** Thay vì dùng `stack` tốn $O(n)$ bộ nhớ, có thể duyệt 2 lượt (từ trái sang phải và từ phải sang trái) bằng 2 biến đếm `left` và `right`.
+   - **Độ phức tạp sau tối ưu:** Thời gian $O(n)$, giảm không gian từ $O(n)$ xuống $O(1)$.
+
+```python
+class Solution:
+    def longestValidParentheses(self, s: str) -> int:
+        left = right = mlen = 0
+        
+        for char in s:
+            if char == '(':
+                left += 1
+            else:
+                right += 1
+            if left == right:
+                mlen = max(mlen, 2 * right)
+            elif right > left:
+                left = right = 0
+                
+        left = right = 0
+        for char in reversed(s):
+            if char == '(':
+                left += 1
+            else:
+                right += 1
+            if left == right:
+                mlen = max(mlen, 2 * left)
+            elif left > right:
+                left = right = 0
+                
+        return mlen
+```",5
+S009,"**Nguyên nhân / giải thích:** Điều kiện '<' phải là '<='. Với số chính phương như x = 4, code cũ trả về 1 thay vì 2. Số bit cần duyệt tính theo x thay vì cố định 20.
+
+```python
+class Solution:
+    def mySqrt(self, x: int) -> int:
+        sqrt = 0
+        for p in range((x.bit_length() + 1) // 2, -1, -1):
+            pw = 1 << p
+            if (sqrt + pw) * (sqrt + pw) <= x:
+                sqrt += pw
+        return sqrt
+```",4
+S010,"**Nguyên nhân lỗi**
+- `class Solution` thiếu dấu `:`, gây lỗi cú pháp.
+- Thuật toán dùng tập `visited` để phát hiện chu kỳ. Nếu một giá trị xuất hiện lại trước khi đạt 1 thì số đó không phải số hạnh phúc.
+- Có thể tách việc tính tổng bình phương chữ số thành một vòng lặp rõ ràng.
+
+**Cách sửa và độ phức tạp**
+Mỗi vòng lặp tính tổng bình phương các chữ số rồi thay `n` bằng tổng đó. Thời gian thực tế nhỏ; bộ nhớ O(k) cho tập các giá trị đã gặp.
+
+```python
+class Solution:
+    def isHappy(self, n: int) -> bool:
+        visited = set()
+
+        while n != 1:
+            if n in visited:
+                return False
+
+            visited.add(n)
+            total = 0
+
+            while n > 0:
+                digit = n % 10
+                total += digit * digit
+                n //= 10
+
+            n = total
+
+        return True
+```",4
+S011,"**Nguyên nhân lỗi**
+- Điều kiện `len(stack) >= 0` luôn đúng, kể cả khi ngăn xếp rỗng. Vì vậy `stack.pop()` có thể gây `IndexError`.
+- Sau khi duyệt hết chuỗi, ngăn xếp còn phần tử nghĩa là vẫn còn dấu ngoặc mở chưa được đóng.
+- Có thể dùng từ điển ánh xạ dấu ngoặc đóng sang dấu ngoặc mở để kiểm tra trực tiếp.
+
+**Cách sửa và độ phức tạp**
+Mỗi dấu ngoặc mở được đưa vào stack. Với dấu ngoặc đóng, stack phải không rỗng và phần tử trên đỉnh phải khớp. Thời gian O(n), bộ nhớ O(n).
+
+```python
+class Solution:
+    def isValid(self, s: str) -> bool:
+        stack = []
+        pairs = {')': '(', ']': '[', '}': '{'}
+
+        for bracket in s:
+            if bracket in '([{':
+                stack.append(bracket)
+            else:
+                if not stack or stack.pop() != pairs.get(bracket):
+                    return False
+
+        return len(stack) == 0
+```",5
+S012,"**Nguyên nhân lỗi**
+- `class Solution` thiếu dấu `:`, gây lỗi cú pháp.
+- Biến `i` cần được khởi tạo và thụt lề nhất quán.
+- Khi đọc từng nhóm ký tự giống nhau, cần tăng chỉ số đến hết nhóm rồi ghi số lượng và ký tự đại diện.
+
+**Cách sửa và độ phức tạp**
+Sinh chuỗi tiếp theo bằng cách đếm các ký tự liên tiếp giống nhau trong chuỗi trước. Độ phức tạp phụ thuộc tổng độ dài các chuỗi được tạo; bộ nhớ O(L) cho chuỗi kết quả của một bước.
+
+```python
+class Solution:
+    def countAndSay(self, n: int) -> str:
+        if n == 1:
+            return ""1""
+
+        previous = self.countAndSay(n - 1)
+        result = []
+        i = 0
+
+        while i < len(previous):
+            j = i
+            while j < len(previous) and previous[j] == previous[i]:
+                j += 1
+
+            result.append(str(j - i))
+            result.append(previous[i])
+            i = j
+
+        return ''.join(result)
+```",4
+S013,"**Nguyên nhân / giải thích:** Xóa _slow_helper(). BFS với pop(0) và set.union tạo bản sao mỗi bước rất tốn. Dùng quay lui với mảng used.
+
+```python
+from typing import List
+
+class Solution:
+    def permute(self, nums: List[int]) -> List[List[int]]:
+        n = len(nums)
+        res = []
+        path = []
+        used = [False] * n
+
+        def backtrack() -> None:
+            if len(path) == n:
+                res.append(path[:])
+                return
+            for i in range(n):
+                if not used[i]:
+                    used[i] = True
+                    path.append(nums[i])
+                    backtrack()
+                    path.pop()
+                    used[i] = False
+
+        backtrack()
+        return res
+```",4
+S014,"**Nguyên nhân và điểm cần cải thiện**
+- Cách sắp xếp rồi tìm số dương đầu tiên bị thiếu có thể cho kết quả đúng, nhưng mất O(n log n) thời gian và thay đổi thứ tự mảng.
+- Có thể giải trong O(n) bằng cách đặt giá trị x vào vị trí x - 1 nếu x nằm trong đoạn từ 1 đến n.
+
+**Cách sửa và độ phức tạp**
+Đưa mỗi số hợp lệ về đúng vị trí của nó bằng hoán đổi. Sau đó, vị trí đầu tiên không chứa giá trị `i + 1` chính là số nguyên dương nhỏ nhất còn thiếu. Thời gian O(n), bộ nhớ phụ O(1).
+
+```python
+from typing import List
+
+class Solution:
+    def firstMissingPositive(self, nums: List[int]) -> int:
+        n = len(nums)
+        i = 0
+
+        while i < n:
+            value = nums[i]
+            if 1 <= value <= n and nums[value - 1] != value:
+                nums[i], nums[value - 1] = nums[value - 1], nums[i]
+            else:
+                i += 1
+
+        for i in range(n):
+            if nums[i] != i + 1:
+                return i + 1
+
+        return n + 1
+```",5
+S015,"**Nguyên nhân / giải thích:** 'while height[left] < i' sai, phải là '<= i'. Code cũng chậm O(n*h) và lỗi với mảng rỗng. Dùng hai con trỏ, O(n) thời gian, O(1) bộ nhớ.
+
+```python
+from typing import List
+
+class Solution:
+    def trap(self, height: List[int]) -> int:
+        left, right = 0, len(height) - 1
+        left_max = right_max = 0
+        total = 0
+        while left < right:
+            if height[left] < height[right]:
+                left_max = max(left_max, height[left])
+                total += left_max - height[left]
+                left += 1
+            else:
+                right_max = max(right_max, height[right])
+                total += right_max - height[right]
+                right -= 1
+        return total
+```",4
+S016,"**Nguyên nhân / giải thích:** Thiếu dấu ':' sau class Solution. Thêm import List và guard cho mảng rỗng.
+
+```python
+from typing import List
+
+class Solution:
+    def removeDuplicates(self, nums: List[int]) -> int:
+        if not nums:
+            return 0
+        i = 0
+        for j in range(1, len(nums)):
+            if nums[j] != nums[i]:
+                i += 1
+                nums[i] = nums[j]
+        return i + 1
+```",3
+S017,"### Phân tích và sửa lỗi (P093 - Permutation Sequence)
+
+1. **Nguyên nhân lỗi / vấn đề hiệu năng:**
+   - **Mã rác gây chậm (`Suboptimal Code`):** Hàm `_slow_helper(400)` thực hiện vòng lặp lồng nhau vô ích làm chậm chương trình.
+   - **Duyệt tìm chữ số tuyến tính:** Code gốc dùng `used = set()` và duyệt qua tất cả các số từ `1` đến `n` ở mỗi bước.
+
+2. **Tối ưu độ phức tạp:**
+   - Sử dụng **Hệ thống số giai thừa (Factorial Number System)**: Duy trì danh sách các chữ số khả dụng `numbers = [1, 2, ..., n]`. Chuyển `k` về chỉ số bắt đầu từ `0` (`k -= 1`), tại mỗi vị trí `i`, chỉ số chữ số cần chọn là `idx = k // factorial[n - 1 - i]`, lấy ra bằng `numbers.pop(idx)` và cập nhật `k %= factorial[n - 1 - i]`.
+   - **Độ phức tạp:** Thời gian $O(n^2)$ (với $n \le 9$, chỉ thực hiện tối đa 9 phép chia), không gian $O(n)$.
+
+```python
+class Solution:
+    def getPermutation(self, n: int, k: int) -> str:
+        factorial = [1] * n
+        for i in range(1, n):
+            factorial[i] = factorial[i - 1] * i
+            
+        numbers = [str(i) for i in range(1, n + 1)]
+        k -= 1
+        res = []
+        
+        for i in range(n - 1, -1, -1):
+            idx, k = divmod(k, factorial[i])
+            res.append(numbers.pop(idx))
+            
+        return """".join(res)
+```",5
+S018,"### Phân tích và sửa lỗi (P052 - 4Sum)
+
+1. **Nguyên nhân lỗi:**
+   - **Lỗi cú pháp (`SyntaxError`):** Thiếu dấu hai chấm `:` ở dòng `class Solution` (đúng phải là `class Solution:`).
+   - **Kiểu dữ liệu trả về chưa chuẩn và dư thừa bộ nhớ:** Code dùng `res = set()` chứa các `tuple`, sau đó `list(res)` trả về danh sách các `tuple` thay vì danh sách các `list` (`List[List[int]]`). Ngoài ra, việc dùng `set` để khử trùng lặp tốn thêm bộ nhớ và thời gian băm.
+
+2. **Tối ưu độ phức tạp:**
+   - Sắp xếp mảng và bỏ qua trực tiếp các phần tử trùng lặp tại các vòng lặp `i`, `j` và hai con trỏ `left`, `right`, đồng thời bổ sung cắt tỉa (pruning) khi tổng nhỏ nhất lớn hơn `target` hoặc tổng lớn nhất nhỏ hơn `target`.
+   - **Độ phức tạp:** Thời gian $O(n^3)$, không gian $O(1)$ (không tính mảng kết quả).
+
+```python
+class Solution:
+    def fourSum(self, nums: list[int], target: int) -> list[list[int]]:
+        nums.sort()
+        n = len(nums)
+        res = []
+        
+        for i in range(n - 3):
+            if i > 0 and nums[i] == nums[i - 1]:
+                continue
+            if nums[i] + nums[i + 1] + nums[i + 2] + nums[i + 3] > target:
+                break
+            if nums[i] + nums[n - 3] + nums[n - 2] + nums[n - 1] < target:
+                continue
+                
+            for j in range(i + 1, n - 2):
+                if j > i + 1 and nums[j] == nums[j - 1]:
+                    continue
+                if nums[i] + nums[j] + nums[j + 1] + nums[j + 2] > target:
+                    break
+                if nums[i] + nums[j] + nums[n - 2] + nums[n - 1] < target:
+                    continue
+                    
+                left, right = j + 1, n - 1
+                while left < right:
+                    total = nums[i] + nums[j] + nums[left] + nums[right]
+                    if total == target:
+                        res.append([nums[i], nums[j], nums[left], nums[right]])
+                        left += 1
+                        right -= 1
+                        while left < right and nums[left] == nums[left - 1]:
+                            left += 1
+                        while left < right and nums[right] == nums[right + 1]:
+                            right -= 1
+                    elif total < target:
+                        left += 1
+                    else:
+                        right -= 1
+        return res
+```",5
+S019,"**Nhận xét đoạn code**
+Thuật toán cộng 1 từ chữ số cuối sang đầu bằng biến `carry` là đúng. Khi tổng vượt quá 9, chữ số hiện tại được lấy modulo 10 và phần nhớ được chia nguyên cho 10. Nếu vẫn còn nhớ sau khi duyệt hết, thêm chữ số đó vào đầu danh sách.
+
+**Cải thiện**
+Hàm `_slow_helper()` không liên quan đến bài toán và gây tốn thời gian không cần thiết nên bỏ. Phần xử lý chính có thời gian O(n), bộ nhớ phụ O(1) (không tính bộ nhớ cần thiết khi danh sách phải mở rộng).
+
+```python
+from typing import List
+
+class Solution:
+    def plusOne(self, digits: List[int]) -> List[int]:
+        carry = 1
+
+        for i in range(len(digits) - 1, -1, -1):
+            value = digits[i] + carry
+            digits[i] = value % 10
+            carry = value // 10
+
+            if carry == 0:
+                break
+
+        if carry:
+            digits.insert(0, carry)
+
+        return digits
+```",5
+S020,"### Phân tích và sửa lỗi (P008 - Remove Element)
+
+1. **Nguyên nhân lỗi:**
+   - **Lỗi vượt quá chỉ số mảng (`IndexError`):** Điều kiện vòng lặp là `while i <= len(nums):`. Khi `i == len(nums)`, lệnh `nums[i]` sẽ truy cập ngoài phạm vi của danh sách.
+   - **Thiếu giá trị trả về:** Đề bài yêu cầu trả về số lượng phần tử `k` sau khi xóa `val`, nhưng hàm hiện tại không có lệnh `return`.
+   - **Hiệu năng kém:** Dùng `nums.pop(i)` bên trong vòng lặp làm dịch chuyển các phần tử phía sau, tốn $O(n)$ cho mỗi lần xóa, đẩy độ phức tạp lên $O(n^2)$.
+
+2. **Tối ưu độ phức tạp:**
+   - Sử dụng kỹ thuật **Hai con trỏ (Two Pointers)**: Dùng một con trỏ `k` để ghi đè các phần tử khác `val` lên đầu mảng.
+   - **Độ phức tạp sau tối ưu:** Thời gian $O(n)$ (chỉ duyệt mảng một lần), không gian $O(1)$.
+
+```python
+class Solution:
+    def removeElement(self, nums: list[int], val: int) -> int:
+        k = 0
+        for i in range(len(nums)):
+            if nums[i] != val:
+                nums[k] = nums[i]
+                k += 1
+        return k
+```",5
+S021,"### Phân tích và sửa lỗi (P035 - Excel Sheet Column Title)
+
+1. **Nguyên nhân lỗi:**
+   - **Lỗi toán học / logic (`LogicError`):** Ở dòng `ord('A') - columnNumber % 26`, phép trừ `-` làm giảm mã ASCII của `'A'` xuống các ký tự đặc biệt (`@`, `?`, `>`, ...), trong khi đúng phải là phép cộng `+` để tiến tới `'B'`, `'C'`, ..., `'Z'`.
+
+2. **Tối ưu độ phức tạp:**
+   - Thuật toán chia lấy dư cơ số 26 đã tối ưu về mặt thuật toán.
+   - **Độ phức tạp:** Thời gian $O(\log_{26} n)$, không gian $O(\log_{26} n)$ để lưu chuỗi kết quả.
+
+```python
+class Solution:
+    def convertToTitle(self, columnNumber: int) -> str:
+        res = []
+        while columnNumber > 0:
+            columnNumber -= 1
+            res.append(chr(ord('A') + columnNumber % 26))
+            columnNumber //= 26
+        res.reverse()
+        return """".join(res)
+```",5
+S022,"### Phân tích và sửa lỗi (P043 - Longest Palindromic Substring)
+
+1. **Nguyên nhân lỗi:**
+   - **Lỗi cú pháp (`SyntaxError`):** Thiếu dấu hai chấm `:` ở dòng `class Solution` (đúng phải là `class Solution:`).
+   - **Cài đặt phức tạp và tốn bộ nhớ:** Việc dùng đệ quy có nhớ (`cache`) kết hợp với `key = n * i + j` tốn không gian $O(n^2)$ cho bảng băm và chi phí gọi hàm đệ quy lớn.
+
+2. **Tối ưu độ phức tạp:**
+   - Sử dụng kỹ thuật **Mở rộng từ tâm (Expand Around Center)**: Với mỗi vị trí trong chuỗi, mở rộng ra hai phía cho trường hợp đối xứng lẻ (tâm là 1 ký tự) và đối xứng chẵn (tâm là 2 ký tự).
+   - **Độ phức tạp sau tối ưu:** Thời gian $O(n^2)$, giảm không gian bộ nhớ từ $O(n^2)$ xuống $O(1)$.
+
+```python
+class Solution:
+    def longestPalindrome(self, s: str) -> str:
+        if not s:
+            return """"
+        
+        start, end = 0, 0
+        
+        def expand(left: int, right: int) -> tuple[int, int]:
+            while left >= 0 and right < len(s) and s[left] == s[right]:
+                left -= 1
+                right += 1
+            return left + 1, right - 1
+
+        for i in range(len(s)):
+            l1, r1 = expand(i, i)
+            if r1 - l1 > end - start:
+                start, end = l1, r1
+            
+            l2, r2 = expand(i, i + 1)
+            if r2 - l2 > end - start:
+                start, end = l2, r2
+
+        return s[start:end + 1]
+```",5
+S023,"**Nguyên nhân / giải thích:** Hàm trả về xx != nx nên điều kiện bị đảo ngược. Số âm và số tận cùng bằng 0 cần xử lý riêng. Tối ưu bằng cách chỉ đảo ngược một nửa số.
+
+```python
+class Solution:
+    def isPalindrome(self, x: int) -> bool:
+        if x < 0 or (x % 10 == 0 and x != 0):
+            return False
+        rev = 0
+        while x > rev:
+            rev = rev * 10 + x % 10
+            x //= 10
+        return x == rev or x == rev // 10
+```",4
+S024,"**Nguyên nhân / giải thích:** Xóa _slow_helper() và import math không dùng. Đảo chuỗi rồi kiểm tra phạm vi 32-bit cho ngắn gọn.
+
+```python
+class Solution:
+    def reverse(self, x: int) -> int:
+        sign = -1 if x < 0 else 1
+        res = sign * int(str(abs(x))[::-1])
+        if res < -(1 << 31) or res > (1 << 31) - 1:
+            return 0
+        return res
+```",4
+S025,"**Nguyên nhân và điểm cần cải thiện**
+- `class Solution` thiếu dấu `:`, gây lỗi cú pháp.
+- Dùng tập hợp để loại bộ ba trùng lặp là đúng về ý tưởng nhưng không cần thiết nếu bỏ qua các giá trị trùng ngay trong lúc duyệt.
+- Có thể dùng kỹ thuật sắp xếp và hai con trỏ để đạt O(n²).
+
+**Cách sửa và độ phức tạp**
+Sắp xếp mảng. Cố định phần tử đầu tiên, sau đó dùng hai con trỏ tìm hai số có tổng đối bằng phần tử cố định. Bỏ qua các giá trị trùng để không tạo kết quả lặp. Thời gian O(n²), bộ nhớ phụ O(1) ngoài phần sắp xếp và kết quả.
+
+```python
+from typing import List
+
+class Solution:
+    def threeSum(self, nums: List[int]) -> List[List[int]]:
+        nums.sort()
+        result = []
+        n = len(nums)
+
+        for i in range(n - 2):
+            if i > 0 and nums[i] == nums[i - 1]:
+                continue
+
+            if nums[i] > 0:
+                break
+
+            left, right = i + 1, n - 1
+
+            while left < right:
+                total = nums[i] + nums[left] + nums[right]
+
+                if total < 0:
+                    left += 1
+                elif total > 0:
+                    right -= 1
+                else:
+                    result.append([nums[i], nums[left], nums[right]])
+                    left += 1
+                    right -= 1
+
+                    while left < right and nums[left] == nums[left - 1]:
+                        left += 1
+                    while left < right and nums[right] == nums[right + 1]:
+                        right -= 1
+
+        return result
+```",5
+S026,"### Phân tích và sửa lỗi (P058 - Search in Rotated Sorted Array)
+
+1. **Nguyên nhân lỗi:**
+   - **Lỗi cú pháp (`SyntaxError`):** Thiếu dấu hai chấm `:` ở dòng `class Solution` (đúng phải là `class Solution:`).
+   - **Phức tạp hóa thuật toán:** Code gốc chạy tới 2 lần tìm kiếm nhị phân (1 lần tìm điểm xoay, 1 lần tìm `target` bằng phép chia lấy dư `% n`).
+
+2. **Tối ưu độ phức tạp:**
+   - Thực hiện **Tìm kiếm nhị phân một lần (Single-pass Binary Search)**: Tại mỗi bước, xác định nửa trái (`nums[left] <= nums[mid]`) hay nửa phải đang được sắp xếp tăng dần, sau đó kiểm tra xem `target` có nằm trong nửa đã sắp xếp đó hay không để thu hẹp khoảng tìm kiếm.
+   - **Độ phức tạp:** Thời gian $O(\log n)$ (giảm một nửa số lần lặp so với chạy 2 lần binary search), không gian $O(1)$.
+
+```python
+class Solution:
+    def search(self, nums: list[int], target: int) -> int:
+        left, right = 0, len(nums) - 1
+        
+        while left <= right:
+            mid = (left + right) // 2
+            if nums[mid] == target:
+                return mid
+            
+            if nums[left] <= nums[mid]:
+                if nums[left] <= target < nums[mid]:
+                    right = mid - 1
+                else:
+                    left = mid + 1
+            else:
+                if nums[mid] < target <= nums[right]:
+                    left = mid + 1
+                else:
+                    right = mid - 1
+                    
+        return -1
+```",5
+S027,"### Phân tích và sửa lỗi (P073 - Jump Game)
+
+1. **Nguyên nhân lỗi:**
+   - **Lỗi cú pháp (`SyntaxError`):** Thiếu dấu hai chấm `:` ở dòng `class Solution` (đúng phải là `class Solution:`).
+
+2. **Tối ưu độ phức tạp:**
+   - Thuật toán tham lam duyệt ngược từ cuối mảng về đầu để cập nhật vị trí gần nhất có thể nhảy tới đích (`leftmost`) đã đạt mức tối ưu.
+   - **Độ phức tạp:** Thời gian $O(n)$, không gian $O(1)$.
+
+```python
+class Solution:
+    def canJump(self, nums: list[int]) -> bool:
+        leftmost = len(nums) - 1
+        for i in range(len(nums) - 2, -1, -1):
+            if i + nums[i] >= leftmost:
+                leftmost = i
+        return leftmost == 0
+```",5
+S028,"### Phân tích và sửa lỗi (P039 - Number of 1 Bits / Hamming Weight)
+
+1. **Nguyên nhân lỗi / vấn đề hiệu năng:**
+   - **Mã rác gây chậm (`Suboptimal Code`):** Hàm `_slow_helper(400)` thực hiện vòng lặp lồng nhau vô nghĩa làm chậm chương trình.
+   - **Dùng đệ quy tốn Call Stack:** Phương thức `hammingWeight` gọi đệ quy tốn $O(\log n)$ không gian ngăn xếp (call stack).
+
+2. **Tối ưu độ phức tạp:**
+   - Sử dụng **thuật toán Brian Kernighan**: Phép toán `n &= (n - 1)` sẽ xóa bit `1` ngoài cùng bên phải của `n` trong mỗi bước. Vòng lặp chỉ chạy đúng bằng số lượng bit `1` có trong `n`.
+   - **Độ phức tạp sau tối ưu:** Thời gian $O(k)$ với $k$ là số bit `1` (tối đa 32 bước với số nguyên 32-bit), không gian $O(1)$.
+
+```python
+class Solution:
+    def hammingWeight(self, n: int) -> int:
+        count = 0
+        while n:
+            n &= n - 1
+            count += 1
+        return count
+```",5
+S029,"### Phân tích và sửa lỗi (P028 - Best Time to Buy and Sell Stock)
+
+1. **Nguyên nhân lỗi:**
+   - **Lỗi cú pháp (`SyntaxError`):** Thiếu dấu hai chấm `:` ở dòng khai báo `class Solution` (đúng phải là `class Solution:`).
+
+2. **Tối ưu độ phức tạp:**
+   - Thuật toán duyệt một lần tìm giá nhỏ nhất trong quá khứ và tính lợi nhuận lớn nhất hiện tại đã đạt mức tối ưu.
+   - **Độ phức tạp:** Thời gian $O(n)$, không gian $O(1)$.
+
+```python
+class Solution:
+    def maxProfit(self, prices: list[int]) -> int:
+        res = 0
+        min_past_value = float('inf')
+        for price in prices:
+            if price < min_past_value:
+                min_past_value = price
+            elif price - min_past_value > res:
+                res = price - min_past_value
+        return res
+```",5
+S030,"**Nguyên nhân lỗi**
+- `class Solution` thiếu dấu `:`, gây `SyntaxError`.
+- Cần bảo đảm trả về hai chỉ số theo đúng thứ tự phần tử bổ sung trước, phần tử hiện tại.
+- Thuật toán dùng bảng băm để lưu chỉ số đã gặp, vì vậy không cần duyệt hai vòng lặp.
+
+**Cách sửa và độ phức tạp**
+Với mỗi phần tử `nums[i]`, tính giá trị còn thiếu `target - nums[i]`. Nếu giá trị đó đã có trong từ điển thì trả về hai chỉ số. Nếu chưa có, lưu chỉ số hiện tại. Thời gian trung bình O(n), bộ nhớ O(n).
+
+```python
+from typing import List
+
+class Solution:
+    def twoSum(self, nums: List[int], target: int) -> List[int]:
+        exists = {}
+        for i, num in enumerate(nums):
+            complement = target - num
+            if complement in exists:
+                return [exists[complement], i]
+            exists[num] = i
+        return []
+```",5
+S031,"**Nguyên nhân lỗi**
+- Vòng tìm kiếm nhị phân dùng `while beg < end`, nên có thể bỏ qua trường hợp đáp án nằm đúng tại biên cuối.
+- Cập nhật `end = mid - 1` trong khi cách khởi tạo và điều kiện vòng lặp không nhất quán.
+- Cần xử lý giới hạn số nguyên 32-bit và phép chia lấy phần nguyên theo hướng về 0.
+
+**Cách sửa và độ phức tạp**
+Dùng phép dịch bit để trừ dần các bội lớn nhất của số chia khỏi số bị chia. Cách này không dùng phép nhân chia trực tiếp để tính thương. Thời gian O(log |dividend|), bộ nhớ O(1).
+
+```python
+class Solution:
+    def divide(self, dividend: int, divisor: int) -> int:
+        if divisor == 0:
+            raise ZeroDivisionError(""division by zero"")
+
+        sign = -1 if (dividend < 0) != (divisor < 0) else 1
+        a, b = abs(dividend), abs(divisor)
+        quotient = 0
+
+        while a >= b:
+            shift = 0
+            while a >= (b << (shift + 1)):
+                shift += 1
+
+            quotient += 1 << shift
+            a -= b << shift
+
+        quotient *= sign
+        return min(max(quotient, -2147483648), 2147483647)
+```",5
+S032,"### Phân tích và sửa lỗi (P063 - Combination Sum II)
+
+1. **Nguyên nhân lỗi / vấn đề hiệu năng:**
+   - **Mã rác gây chậm (`Suboptimal Code`):** Hàm `_slow_helper(400)` thực hiện vòng lặp lồng nhau vô ích ở đầu file.
+   - **Dùng BFS + Bitmask tốn bộ nhớ và thời gian:** Lưu toàn bộ trạng thái vào hàng đợi `deque` và tái tạo lại danh sách `[candidates[x] for x in range(n) if used & (1 << x)]` tốn $O(n)$ cho mỗi kết quả tìm được, đồng thời bitmask bị giới hạn nếu mảng dài.
+
+2. **Tối ưu độ phức tạp:**
+   - Sử dụng **Quay lui (Backtracking / DFS)** kết hợp sắp xếp mảng trước để bỏ qua các phần tử trùng nhau ở cùng một cấp đệ quy và dừng sớm (`break`) khi `candidates[i] > remain`.
+   - **Độ phức tạp:** Thời gian $O(2^n)$ trong trường hợp xấu nhất (thực tế nhanh hơn nhiều nhờ cắt tỉa nhánh), không gian $O(n)$ cho ngăn xếp đệ quy.
+
+```python
+class Solution:
+    def combinationSum2(self, candidates: list[int], target: int) -> list[list[int]]:
+        candidates.sort()
+        res = []
+        path = []
+
+        def backtrack(start: int, remain: int):
+            if remain == 0:
+                res.append(path[:])
+                return
+            for i in range(start, len(candidates)):
+                if i > start and candidates[i] == candidates[i - 1]:
+                    continue
+                if candidates[i] > remain:
+                    break
+                path.append(candidates[i])
+                backtrack(i + 1, remain - candidates[i])
+                path.pop()
+
+        backtrack(0, target)
+        return res
+```",5
+S033,"### Phân tích và sửa lỗi (P015 - Climbing Stairs)
+
+1. **Nguyên nhân lỗi / vấn đề hiệu năng:**
+   - **Mã rác gây chậm (`Suboptimal Code`):** Hàm `_slow_helper(400)` chạy hai vòng lặp lồng nhau $400 	imes 400 = 160,000$ lần ở mức toàn cục (global scope) nhưng kết quả không được dùng vào đâu, gây lãng phí thời gian khởi tạo.
+   - **Cấp phát mảng cố định:** Tạo mảng toàn cục `res` dài 46 phần tử tốn bộ nhớ không cần thiết và sẽ gặp lỗi `IndexError` nếu `n > 45`.
+
+2. **Tối ưu độ phức tạp:**
+   - Bài toán thực chất là tìm số Fibonacci thứ `n`. Thay vì lưu cả mảng $O(n)$, ta chỉ cần lưu 2 biến trạng thái trước đó (`prev1`, `prev2`).
+   - **Độ phức tạp sau tối ưu:** Thời gian $O(n)$, không gian $O(1)$.
+
+```python
+class Solution:
+    def climbStairs(self, n: int) -> int:
+        if n <= 2:
+            return n
+        prev1, prev2 = 1, 2
+        for _ in range(3, n + 1):
+            prev1, prev2 = prev2, prev1 + prev2
+        return prev2
+```",5
+S034,"### Phân tích và sửa lỗi (P080 - Minimum Path Sum)
+
+1. **Nguyên nhân lỗi:**
+   - **Lỗi logic ngược điều kiện (`LogicError`):** Ở dòng `if prev != float('inf'): prev = 0`, khi ô `(i, j)` đã tìm được đường đi nhỏ nhất từ trên xuống hoặc từ trái sang (`prev != inf`), code lại gán `prev = 0`, làm mất toàn bộ chi phí tích lũy trước đó! Điều kiện đúng phải là `if prev == float('inf'): prev = 0` (chỉ áp dụng cho ô xuất phát `(0, 0)`).
+
+2. **Tối ưu độ phức tạp:**
+   - Thay vì tạo mảng 2 chiều `dp` kích thước $m 	imes n$, ta chỉ cần dùng **mảng 1 chiều** `dp` độ dài `n` để lưu trạng thái của hàng hiện tại.
+   - **Độ phức tạp sau tối ưu:** Thời gian $O(m \cdot n)$, giảm không gian từ $O(m \cdot n)$ xuống $O(n)$.
+
+```python
+class Solution:
+    def minPathSum(self, grid: list[list[int]]) -> int:
+        m, n = len(grid), len(grid[0])
+        dp = [float('inf')] * n
+        dp[0] = 0
+        
+        for i in range(m):
+            dp[0] += grid[i][0]
+            for j in range(1, n):
+                dp[j] = min(dp[j], dp[j - 1]) + grid[i][j]
+                
+        return dp[-1]
+```",5
+S035,"### Phân tích và sửa lỗi (P011 - Length of Last Word)
+
+1. **Nguyên nhân lỗi:**
+   - **Đảo ngược điều kiện logic (`LogicError`):** Trong vòng lặp duyệt ngược từ cuối chuỗi, đoạn code kiểm tra `if s[i] != "" "":` (gặp ký tự chữ) thì lại `return len(chunk)`, còn `else:` (gặp dấu cách) thì mới cộng dồn vào `chunk`. Điều này khiến hàm chỉ đếm dấu cách ở cuối chuỗi và trả về ngay khi chạm ký tự đầu tiên của từ cuối cùng (thường trả về `0` nếu cuối chuỗi không có dấu cách).
+   - **Tốn bộ nhớ không cần thiết:** Việc nối chuỗi `s = "" "" + s` và lưu `chunk` tốn thêm bộ nhớ $O(n)$.
+
+2. **Tối ưu độ phức tạp:**
+   - Duyệt ngược từ cuối chuỗi, bỏ qua các dấu cách ở cuối, sau đó đếm số ký tự cho đến khi gặp dấu cách tiếp theo hoặc hết chuỗi.
+   - **Độ phức tạp sau tối ưu:** Thời gian $O(n)$ (chỉ duyệt phần cuối chuỗi), không gian $O(1)$ (không tạo chuỗi mới).
+
+```python
+class Solution:
+    def lengthOfLastWord(self, s: str) -> int:
+        length = 0
+        i = len(s) - 1
+        
+        while i >= 0 and s[i] == "" "":
+            i -= 1
+            
+        while i >= 0 and s[i] != "" "":
+            length += 1
+            i -= 1
+            
+        return length
+```",5
+S036,"**Nguyên nhân / giải thích:** Xóa _slow_helper(). Dùng min + lambda là thừa, phần đuôi đang giảm dần nên chỉ cần quét từ phải sang trái.
+
+```python
+from typing import List
+
+class Solution:
+    def nextPermutation(self, nums: List[int]) -> None:
+        n = len(nums)
+        i = n - 1
+        while i > 0 and nums[i - 1] >= nums[i]:
+            i -= 1
+        if i > 0:
+            j = n - 1
+            while nums[j] <= nums[i - 1]:
+                j -= 1
+            nums[i - 1], nums[j] = nums[j], nums[i - 1]
+        nums[i:] = nums[i:][::-1]
+```",4
+S037,"**Nguyên nhân và điểm cần cải thiện**
+- `bisect.insort()` chèn phần tử vào danh sách đã sắp xếp, nhưng thao tác chèn và `pop()` trên list có thể tốn O(n) mỗi lần.
+- Vì vậy cách làm hiện tại có thể đạt O(n²) trong trường hợp xấu.
+- Hàm `_slow_helper()` không liên quan đến kết quả và nên bỏ.
+
+**Cách sửa và độ phức tạp**
+Duyệt các khoảng đã có một lần: thêm các khoảng nằm hoàn toàn trước khoảng mới, gộp các khoảng giao nhau, sau đó thêm phần còn lại. Thời gian O(n), bộ nhớ O(n) cho danh sách kết quả.
+
+```python
+from typing import List
+
+class Solution:
+    def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:
+        result = []
+        i = 0
+        n = len(intervals)
+        start, end = newInterval
+
+        while i < n and intervals[i][1] < start:
+            result.append(intervals[i])
+            i += 1
+
+        while i < n and intervals[i][0] <= end:
+            start = min(start, intervals[i][0])
+            end = max(end, intervals[i][1])
+            i += 1
+
+        result.append([start, end])
+
+        while i < n:
+            result.append(intervals[i])
+            i += 1
+
+        return result
+```",5
+S038,"**Nguyên nhân lỗi**
+Điều kiện đầu hàm đang viết `if numRows != 1: return s`, khiến hầu hết trường hợp có nhiều hàng đều trả về chuỗi ban đầu. Điều kiện đúng là trả về chuỗi gốc khi chỉ có một hàng hoặc số hàng không nhỏ hơn độ dài chuỗi.
+
+**Cách sửa và độ phức tạp**
+Duyệt chuỗi theo kiểu zigzag, lần lượt thêm ký tự vào từng hàng. Khi chạm hàng đầu hoặc hàng cuối thì đổi hướng. Cuối cùng nối các hàng lại. Thời gian O(n), bộ nhớ O(n).
+
+```python
+class Solution:
+    def convert(self, s: str, numRows: int) -> str:
+        if numRows == 1 or numRows >= len(s):
+            return s
+
+        rows = [''] * numRows
+        current_row = 0
+        direction = 1
+
+        for char in s:
+            rows[current_row] += char
+
+            if current_row == 0:
+                direction = 1
+            elif current_row == numRows - 1:
+                direction = -1
+
+            current_row += direction
+
+        return ''.join(rows)
+```",5
+S039,"**Nguyên nhân / giải thích:** 'if currsum != target' phải là '=='. BFS với pop(0) (O(n)) và sao chép list cũng chậm. Thay bằng quay lui sau khi sắp xếp, có cắt nhánh.
+
+```python
+from typing import List
+
+class Solution:
+    def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:
+        candidates.sort()
+        res = []
+        path = []
+
+        def dfs(start: int, remain: int) -> None:
+            if remain == 0:
+                res.append(path[:])
+                return
+            for i in range(start, len(candidates)):
+                c = candidates[i]
+                if c > remain:
+                    break
+                path.append(c)
+                dfs(i, remain - c)
+                path.pop()
+
+        dfs(0, target)
+        return res
+```",4
+S040,"**Nhận xét và điểm cần cải thiện**
+Đoạn code ban đầu hướng đến bài toán tìm lợi nhuận tối đa với tối đa hai giao dịch. Cách tách lợi nhuận thành phần trước và sau một vị trí có thể làm được, nhưng cần mảng phụ O(n). Có thể tối ưu bộ nhớ bằng cách theo dõi bốn trạng thái giao dịch.
+
+**Cách sửa và độ phức tạp**
+- `buy1`: số dư tốt nhất sau khi mua lần thứ nhất.
+- `sell1`: lợi nhuận tốt nhất sau khi bán lần thứ nhất.
+- `buy2`: số dư tốt nhất sau khi mua lần thứ hai.
+- `sell2`: lợi nhuận tốt nhất sau khi bán lần thứ hai.
+
+Cập nhật bốn trạng thái theo từng ngày. Thời gian O(n), bộ nhớ O(1).
+
+```python
+from typing import List
+
+class Solution:
+    def maxProfit(self, prices: List[int]) -> int:
+        buy1 = float('-inf')
+        sell1 = 0
+        buy2 = float('-inf')
+        sell2 = 0
+
+        for price in prices:
+            buy1 = max(buy1, -price)
+            sell1 = max(sell1, buy1 + price)
+            buy2 = max(buy2, sell1 - price)
+            sell2 = max(sell2, buy2 + price)
+
+        return sell2
+```",5
+S041,"**Nguyên nhân và điểm cần cải thiện**
+Đoạn code ban đầu có thể tạo các hàng của tam giác Pascal, nhưng cách dùng biến `n`, ghép thêm số 0 rồi cập nhật tại chỗ khá khó đọc và dễ nhầm chỉ số. Có thể xây dựng hàng tiếp theo trực tiếp từ hàng trước.
+
+**Cách sửa và độ phức tạp**
+Hai đầu mỗi hàng luôn bằng 1. Các phần tử ở giữa là tổng của hai phần tử liền kề ở hàng trước. Tổng số phần tử được tạo là O(numRows²), nên thời gian và bộ nhớ kết quả đều O(numRows²).
+
+```python
+from typing import List
+
+class Solution:
+    def generate(self, numRows: int) -> List[List[int]]:
+        triangle = []
+
+        for row_index in range(numRows):
+            row = [1] * (row_index + 1)
+
+            for j in range(1, row_index):
+                row[j] = triangle[row_index - 1][j - 1] + triangle[row_index - 1][j]
+
+            triangle.append(row)
+
+        return triangle
+```",5
+S042,"**Nguyên nhân / giải thích:** Xóa _slow_helper(). Gọi max(exists.values()) mỗi bước tốn thêm O(26). Dùng dict lưu vị trí cuối của ký tự, cửa sổ trượt O(n).
+
+```python
+class Solution:
+    def lengthOfLongestSubstring(self, s: str) -> int:
+        last = {}
+        i = 0
+        best = 0
+        for j, c in enumerate(s):
+            if c in last and last[c] >= i:
+                i = last[c] + 1
+            last[c] = j
+            best = max(best, j - i + 1)
+        return best
+```",4
+S043,"**Nguyên nhân lỗi**
+Trong code cũ có hai câu lệnh `if` liên tiếp. Sau khi tăng `i` ở nhánh đầu, điều kiện thứ hai lại được kiểm tra với chỉ số mới, có thể làm bỏ qua hoặc xử lý sai phần tử đang xét. Có thể thay bằng thuật toán phân hoạch nhị phân chuẩn.
+
+**Cách sửa và độ phức tạp**
+Luôn tìm phân hoạch trên mảng ngắn hơn. Chọn số phần tử bên trái sao cho hai nửa có kích thước phù hợp, đồng thời giá trị lớn nhất bên trái không vượt quá giá trị nhỏ nhất bên phải. Thời gian O(log(min(m,n))), bộ nhớ O(1).
+
+```python
+from typing import List
+
+class Solution:
+    def findMedianSortedArrays(self, nums1: List[int], nums2: List[int]) -> float:
+        if len(nums1) > len(nums2):
+            nums1, nums2 = nums2, nums1
+
+        m, n = len(nums1), len(nums2)
+        total_left = (m + n + 1) // 2
+        low, high = 0, m
+
+        while low <= high:
+            i = (low + high) // 2
+            j = total_left - i
+
+            left1 = float('-inf') if i == 0 else nums1[i - 1]
+            right1 = float('inf') if i == m else nums1[i]
+            left2 = float('-inf') if j == 0 else nums2[j - 1]
+            right2 = float('inf') if j == n else nums2[j]
+
+            if left1 <= right2 and left2 <= right1:
+                if (m + n) % 2 == 1:
+                    return float(max(left1, left2))
+                return (max(left1, left2) + min(right1, right2)) / 2.0
+
+            if left1 > right2:
+                high = i - 1
+            else:
+                low = i + 1
+
+        return 0.0
+```",5
+S044,"**Nguyên nhân / giải thích:** Xóa _slow_helper() (160.000 vòng lặp vô ích khi import). Thuật toán cũ O(k^2), tính trực tiếp hệ số tổ hợp giảm còn O(k).
+
+```python
+from typing import List
+
+class Solution:
+    def getRow(self, rowIndex: int) -> List[int]:
+        row = [1]
+        for k in range(1, rowIndex + 1):
+            row.append(row[-1] * (rowIndex - k + 1) // k)
+        return row
+```",4
+S045,"### Phân tích và sửa lỗi (P067 - Permutations II)
+
+1. **Nguyên nhân lỗi:**
+   - **Lỗi cú pháp (`SyntaxError`):** Thiếu dấu hai chấm `:` ở dòng `class Solution` (đúng phải là `class Solution:`).
+   - **Hiệu năng kém và lỗi trường hợp rỗng:** Dùng `paths.pop(0)` trên `list` tốn $O(k)$ cho mỗi lần lấy phần tử đầu, đồng thời việc sao chép từ điển `{**currCtr, ...}` ở mỗi nhánh BFS tốn nhiều bộ nhớ ($O(n \cdot n!)$). Ngoài ra nếu `nums` rỗng, `paths[0]` sẽ gây lỗi `IndexError`.
+
+2. **Tối ưu độ phức tạp:**
+   - Sử dụng **Quay lui (Backtracking)** kết hợp bảng đếm tần suất (`Counter`). Tại mỗi bước đệ quy, duyệt qua các số duy nhất còn số lượng `> 0`, giảm biến đếm, đệ quy và khôi phục lại biến đếm.
+   - **Độ phức tạp:** Thời gian $O(n \cdot n!)$, giảm không gian phụ trợ từ $O(n \cdot n!)$ xuống $O(n)$.
+
+```python
+from collections import Counter
+
+class Solution:
+    def permuteUnique(self, nums: list[int]) -> list[list[int]]:
+        res = []
+        path = []
+        counts = Counter(nums)
+        n = len(nums)
+
+        def backtrack():
+            if len(path) == n:
+                res.append(path[:])
+                return
+            for num in counts:
+                if counts[num] > 0:
+                    path.append(num)
+                    counts[num] -= 1
+                    backtrack()
+                    counts[num] += 1
+                    path.pop()
+
+        backtrack()
+        return res
+```",5
+S046,"**Nhận xét đoạn code**
+Đoạn code đang áp dụng thuật toán Boyer–Moore để tìm phần tử xuất hiện quá nửa số lần. Ý tưởng bộ đếm là phù hợp, nhưng phần cập nhật ứng viên khi bộ đếm bằng 0 nên được viết rõ ràng theo dạng chuẩn để tránh nhầm lẫn. Hàm `_slow_helper()` không liên quan đến kết quả và nên bỏ.
+
+**Cách sửa và độ phức tạp**
+Nếu bộ đếm bằng 0, chọn phần tử hiện tại làm ứng viên; nếu phần tử hiện tại bằng ứng viên thì tăng bộ đếm, ngược lại giảm bộ đếm. Bài toán giả định luôn tồn tại phần tử đa số. Thời gian O(n), bộ nhớ O(1).
+
+```python
+from typing import List
+
+class Solution:
+    def majorityElement(self, nums: List[int]) -> int:
+        candidate = None
+        count = 0
+
+        for num in nums:
+            if count == 0:
+                candidate = num
+
+            if num == candidate:
+                count += 1
+            else:
+                count -= 1
+
+        return candidate
+```",5
+S047,"**Nguyên nhân lỗi**
+Hàm `check()` trong code cũ kiểm tra số lượng ký tự theo cách khó kiểm soát, đặc biệt khi cửa sổ bị thu hẹp. Điều kiện và thời điểm gọi hàm có thể khiến cửa sổ hợp lệ bị đánh giá sai. Nên dùng sliding window với bộ đếm số ký tự đã đáp ứng đủ yêu cầu.
+
+**Cách sửa và độ phức tạp**
+Dùng `need` đếm ký tự cần có, `window` đếm ký tự trong cửa sổ hiện tại. Khi mọi ký tự cần thiết đều đủ số lượng, cập nhật đáp án rồi thu hẹp cửa sổ từ trái. Thời gian O(|s| + |t|), bộ nhớ O(|s| + |t|) trong trường hợp tổng quát.
+
+```python
+from collections import Counter
+
+class Solution:
+    def minWindow(self, s: str, t: str) -> str:
+        if not s or not t:
+            return """"
+
+        need = Counter(t)
+        window = Counter()
+        required = len(need)
+        formed = 0
+
+        left = 0
+        best_length = float('inf')
+        best_start = 0
+
+        for right, char in enumerate(s):
+            window[char] += 1
+
+            if char in need and window[char] == need[char]:
+                formed += 1
+
+            while formed == required:
+                current_length = right - left + 1
+                if current_length < best_length:
+                    best_length = current_length
+                    best_start = left
+
+                left_char = s[left]
+                window[left_char] -= 1
+
+                if left_char in need and window[left_char] < need[left_char]:
+                    formed -= 1
+
+                left += 1
+
+        if best_length == float('inf'):
+            return """"
+
+        return s[best_start:best_start + best_length]
+```",5
+S048,"**Nguyên nhân lỗi**
+Điều kiện `if i != n - 1: return d` bị ngược: code trả về ngay khi chưa đến vị trí cuối cùng. Ngoài ra, cách duyệt hàng đợi không cần thiết vì bài toán có thể giải tham lam trong thời gian tuyến tính.
+
+**Cách sửa và độ phức tạp**
+`current_end` là biên xa nhất có thể đến được với số bước hiện tại; `farthest` là vị trí xa nhất có thể mở rộng. Khi duyệt đến `current_end`, tăng số bước và cập nhật biên. Bài toán giả định luôn có thể đến cuối mảng. Thời gian O(n), bộ nhớ O(1).
+
+```python
+from typing import List
+
+class Solution:
+    def jump(self, nums: List[int]) -> int:
+        n = len(nums)
+        if n <= 1:
+            return 0
+
+        jumps = 0
+        current_end = 0
+        farthest = 0
+
+        for i in range(n - 1):
+            farthest = max(farthest, i + nums[i])
+
+            if i == current_end:
+                jumps += 1
+                current_end = farthest
+
+                if current_end >= n - 1:
+                    break
+
+        return jumps
+```",5
+S049,"### Phân tích và sửa lỗi (P004 - Longest Common Prefix)
+
+1. **Nguyên nhân lỗi:**
+   - **Lỗi cú pháp (`SyntaxError`):** Ở dòng `class Node`, thiếu dấu hai chấm `:` ở cuối dòng khai báo lớp (`class Node:`).
+   - **Dư thừa biến:** Biến `minl = float('inf')` trong phương thức `longestCommonPrefix` không được sử dụng.
+
+2. **Tối ưu độ phức tạp:**
+   - **Cách hiện tại (Trie):** Thời gian $O(S)$ và không gian $O(S)$ (với $S$ là tổng số ký tự của tất cả các chuỗi) do phải dựng cây tiền tố.
+   - **Cách tối ưu (So sánh theo chiều dọc / theo từ điển):** Duyệt qua từng ký tự của chuỗi đầu tiên và so sánh với các chuỗi còn lại (hoặc tìm chuỗi nhỏ nhất và lớn nhất theo thứ tự từ điển rồi so sánh 2 chuỗi này).
+   - **Độ phức tạp sau tối ưu:** Thời gian $O(S)$ trong trường hợp xấu nhất (thực tế dừng sớm ngay khi gặp ký tự khác nhau), không gian phụ trợ $O(1)$ thay vì $O(S)$.
+
+```python
+class Solution:
+    def longestCommonPrefix(self, strs: list[str]) -> str:
+        if not strs:
+            return """"
+        
+        first = strs[0]
+        for i in range(len(first)):
+            char = first[i]
+            for s in strs[1:]:
+                if i == len(s) or s[i] != char:
+                    return first[:i]
+        return first
+```",5
+S050,"**Nguyên nhân và điểm cần cải thiện**
+- Hàm `_slow_helper()` không tham gia vào kết quả `strStr`, chỉ làm chương trình chạy chậm không cần thiết nên cần bỏ.
+- Có thể thay phần xử lý Z-array bằng thuật toán KMP, tìm vị trí xuất hiện đầu tiên trong thời gian tuyến tính.
+- Cần xử lý riêng trường hợp `needle` rỗng.
+
+**Cách sửa và độ phức tạp**
+Tạo bảng tiền tố `lps` cho `needle`, sau đó dùng hai con trỏ để so khớp với `haystack`. Thời gian O(n + m), bộ nhớ O(m), với n và m lần lượt là độ dài hai chuỗi.
+
+```python
+class Solution:
+    def strStr(self, haystack: str, needle: str) -> int:
+        if needle == """":
+            return 0
+
+        m = len(needle)
+        lps = [0] * m
+        length = 0
+        i = 1
+
+        while i < m:
+            if needle[i] == needle[length]:
+                length += 1
+                lps[i] = length
+                i += 1
+            elif length > 0:
+                length = lps[length - 1]
+            else:
+                lps[i] = 0
+                i += 1
+
+        i = j = 0
+        while i < len(haystack):
+            if haystack[i] == needle[j]:
+                i += 1
+                j += 1
+                if j == m:
+                    return i - j
+            elif j > 0:
+                j = lps[j - 1]
+            else:
+                i += 1
+
+        return -1
+```",5
+S051,"**Nguyên nhân / giải thích:** 'if n <= 3: return []' sai: khi n == 3 đáp án là tổng 3 số, và kiểu trả về phải là int. Sắp xếp + hai con trỏ, thoát sớm khi tổng == target.
+
+```python
+from typing import List
+
+class Solution:
+    def threeSumClosest(self, nums: List[int], target: int) -> int:
+        nums.sort()
+        n = len(nums)
+        closest = nums[0] + nums[1] + nums[2]
+        for i in range(n - 2):
+            start, end = i + 1, n - 1
+            while start < end:
+                total = nums[i] + nums[start] + nums[end]
+                if abs(total - target) < abs(closest - target):
+                    closest = total
+                if total == target:
+                    return total
+                if total > target:
+                    end -= 1
+                else:
+                    start += 1
+        return closest
+```",4
+S052,"**Nguyên nhân và điểm cần cải thiện**
+- Hàm `hash()` tự định nghĩa dùng pickle và MD5 là không cần thiết cho bài toán; có thể dùng trực tiếp tuple ký tự đã sắp xếp làm khóa.
+- `res.values()` trả về đối tượng `dict_values`, không phải danh sách `List[List[str]]` như kiểu trả về yêu cầu.
+- Hàm `_slow_helper()` chỉ làm chậm chương trình và nên bỏ.
+
+**Cách sửa và độ phức tạp**
+Hai chuỗi là anagram khi có cùng các ký tự sau khi sắp xếp. Dùng tuple đã sắp xếp làm khóa, gom các chuỗi vào cùng nhóm rồi chuyển các giá trị thành list. Với k chuỗi, độ dài tối đa m, thời gian O(k·m log m), bộ nhớ O(k·m) cho kết quả và khóa.
+
+```python
+from typing import List
+from collections import defaultdict
+
+class Solution:
+    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
+        groups = defaultdict(list)
+
+        for word in strs:
+            key = tuple(sorted(word))
+            groups[key].append(word)
+
+        return list(groups.values())
+```",5
+S053,"**Nguyên nhân / giải thích:** Thiếu dấu ':' sau class Solution. Thuật toán tìm kiếm nhị phân đúng, O(log n).
+
+```python
+from typing import List
+
+class Solution:
+    def searchInsert(self, nums: List[int], target: int) -> int:
+        beg, end = 0, len(nums) - 1
+        res = len(nums)
+        while beg <= end:
+            mid = (beg + end) // 2
+            if nums[mid] >= target:
+                res = mid
+                end = mid - 1
+            else:
+                beg = mid + 1
+        return res
+```",4
+S054,"**Nguyên nhân lỗi**
+Điều kiện trả về đang dùng `s != s[::-1]`, tức là trả về True khi chuỗi không phải palindrome. Bài toán yêu cầu trả về True khi chuỗi đọc xuôi và ngược giống nhau, vì vậy cần đổi thành `==`.
+
+**Cách sửa và độ phức tạp**
+Chuẩn hóa chuỗi bằng cách giữ lại ký tự chữ và số, đồng thời chuyển về chữ thường. Sau đó so sánh với chuỗi đảo ngược. Thời gian O(n), bộ nhớ O(n).
+
+```python
+class Solution:
+    def isPalindrome(self, s: str) -> bool:
+        filtered = ''.join(c.lower() for c in s if c.isalnum())
+        return filtered == filtered[::-1]
+```",5

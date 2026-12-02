@@ -1,0 +1,1 @@
+{"method": "lengthOfLongestSubstring", "inputs": [["abcabcbb"], ["bbbbb"], ["pwwkew"]], "expected": [3, 1, 3]}

@@ -1,0 +1,3 @@
+{
+  "response": "**Nguyên nhân / giải thích:** Lỗi chính là _slow_helper() làm chậm chương trình, cần xóa. Phần duyệt xoắn ốc đúng và O(m*n), thêm guard cho ma trận rỗng.\n\n```python\nfrom typing import List\n\nclass Solution:\n    def spiralOrder(self, matrix: List[List[int]]) -> List[int]:\n        if not matrix or not matrix[0]:\n            return []\n        m = len(matrix)\n        n = len(matrix[0])\n        k = 2 * min(m, n)\n        dx = [0, 1, 0, -1]\n        dy = [1, 0, -1, 0]\n        x, y = 0, -1\n        res = []\n        for d in range(k):\n            for _ in range(n):\n                x += dx[d % 4]\n                y += dy[d % 4]\n                res.append(matrix[x][y])\n            m, n = n, m - 1\n        return res\n```"
+}

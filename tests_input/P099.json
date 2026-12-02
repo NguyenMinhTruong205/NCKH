@@ -1,0 +1,17 @@
+{
+  "method": "numDistinct",
+  "inputs": [
+    [
+      "abcabcbb",
+      "abcabcbb"
+    ],
+    [
+      "bbbbb",
+      "bbbbb"
+    ],
+    [
+      "pwwkew",
+      "pwwkew"
+    ]
+  ]
+}

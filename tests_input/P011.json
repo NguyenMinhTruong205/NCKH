@@ -1,0 +1,14 @@
+{
+  "method": "lengthOfLastWord",
+  "inputs": [
+    [
+      "abcabcbb"
+    ],
+    [
+      "bbbbb"
+    ],
+    [
+      "pwwkew"
+    ]
+  ]
+}

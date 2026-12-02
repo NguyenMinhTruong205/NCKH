@@ -1,0 +1,14 @@
+{
+  "method": "climbStairs",
+  "inputs": [
+    [
+      5
+    ],
+    [
+      2
+    ],
+    [
+      9
+    ]
+  ]
+}

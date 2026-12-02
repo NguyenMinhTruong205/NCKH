@@ -1,0 +1,3 @@
+{
+  "response": "**Nguyên nhân / giải thích:** Xóa _slow_helper(). Gọi max(exists.values()) mỗi bước tốn thêm O(26). Dùng dict lưu vị trí cuối của ký tự, cửa sổ trượt O(n).\n\n```python\nclass Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        last = {}\n        i = 0\n        best = 0\n        for j, c in enumerate(s):\n            if c in last and last[c] >= i:\n                i = last[c] + 1\n            last[c] = j\n            best = max(best, j - i + 1)\n        return best\n```"
+}

@@ -1,0 +1,1 @@
+{"method": "groupAnagrams", "inputs": [[["flower", "flow", "flight"]], [["dog", "racecar", "car"]], [["a", "ab"]]], "expected": ["dict_values([['flower'], ['flow'], ['flight']])", "dict_values([['dog'], ['racecar'], ['car']])", "dict_values([['a'], ['ab']])"]}

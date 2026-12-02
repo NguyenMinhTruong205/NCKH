@@ -1,0 +1,3 @@
+{
+  "response": "**Nguyên nhân / giải thích:** 'while height[left] < i' sai, phải là '<= i'. Code cũng chậm O(n*h) và lỗi với mảng rỗng. Dùng hai con trỏ, O(n) thời gian, O(1) bộ nhớ.\n\n```python\nfrom typing import List\n\nclass Solution:\n    def trap(self, height: List[int]) -> int:\n        left, right = 0, len(height) - 1\n        left_max = right_max = 0\n        total = 0\n        while left < right:\n            if height[left] < height[right]:\n                left_max = max(left_max, height[left])\n                total += left_max - height[left]\n                left += 1\n            else:\n                right_max = max(right_max, height[right])\n                total += right_max - height[right]\n                right -= 1\n        return total\n```"
+}

@@ -1,0 +1,14 @@
+{
+  "method": "isPalindrome",
+  "inputs": [
+    [
+      5
+    ],
+    [
+      2
+    ],
+    [
+      9
+    ]
+  ]
+}

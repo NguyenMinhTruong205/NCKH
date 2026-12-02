@@ -1,0 +1,1 @@
+{"method": "longestPalindrome", "inputs": [["abcabcbb"], ["bbbbb"], ["pwwkew"]], "expected": ["bcb", "bbbbb", "ww"]}

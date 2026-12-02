@@ -1,0 +1,14 @@
+{
+  "method": "romanToInt",
+  "inputs": [
+    [
+      "abcabcbb"
+    ],
+    [
+      "bbbbb"
+    ],
+    [
+      "pwwkew"
+    ]
+  ]
+}

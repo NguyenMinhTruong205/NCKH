@@ -1,0 +1,1 @@
+{"method": "numDistinct", "inputs": [["abcabcbb", "abcabcbb"], ["bbbbb", "bbbbb"], ["pwwkew", "pwwkew"]], "expected": [1, 1, 1]}

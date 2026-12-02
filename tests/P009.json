@@ -1,0 +1,1 @@
+{"method": "strStr", "inputs": [["abcabcbb", "abcabcbb"], ["bbbbb", "bbbbb"], ["pwwkew", "pwwkew"]], "expected": [0, 0, 0]}

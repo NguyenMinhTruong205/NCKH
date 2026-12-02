@@ -1,0 +1,3 @@
+{
+  "response": "**Nguyên nhân / giải thích:** Xóa _slow_helper() và toàn bộ code comment thừa. Dùng ngăn xếp tăng dần, một lượt duyệt với sentinel 0 ở cuối, O(n).\n\n```python\nfrom typing import List\n\nclass Solution:\n    def largestRectangleArea(self, heights: List[int]) -> int:\n        stack = []  # (vị trí bắt đầu, chiều cao)\n        best = 0\n        for i, h in enumerate(heights + [0]):\n            start = i\n            while stack and stack[-1][1] >= h:\n                s, hh = stack.pop()\n                best = max(best, hh * (i - s))\n                start = s\n            stack.append((start, h))\n        return best\n```"
+}

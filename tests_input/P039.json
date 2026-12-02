@@ -1,0 +1,14 @@
+{
+  "method": "hammingWeight",
+  "inputs": [
+    [
+      5
+    ],
+    [
+      2
+    ],
+    [
+      9
+    ]
+  ]
+}

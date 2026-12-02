@@ -1,0 +1,14 @@
+{
+  "method": "lengthOfLongestSubstring",
+  "inputs": [
+    [
+      "abcabcbb"
+    ],
+    [
+      "bbbbb"
+    ],
+    [
+      "pwwkew"
+    ]
+  ]
+}

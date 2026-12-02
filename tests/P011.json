@@ -1,0 +1,1 @@
+{"method": "lengthOfLastWord", "inputs": [["abcabcbb"], ["bbbbb"], ["pwwkew"]], "expected": [8, 5, 6]}

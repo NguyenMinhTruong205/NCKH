@@ -1,0 +1,1 @@
+{"method": "climbStairs", "inputs": [[5], [2], [9]], "expected": [8, 2, 55]}

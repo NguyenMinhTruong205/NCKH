@@ -1,0 +1,3 @@
+{
+  "response": "**Nguyên nhân / giải thích:** Thiếu dấu ':' sau class Solution.\n\n```python\nfrom typing import List\n\nclass Solution:\n    def generateMatrix(self, n: int) -> List[List[int]]:\n        res = [[0 for _ in range(n)] for _ in range(n)]\n        m = n\n        p = 1\n        k = 2 * min(m, n)\n        dx = [0, 1, 0, -1]\n        dy = [1, 0, -1, 0]\n        x, y = 0, -1\n        for d in range(k):\n            for _ in range(n):\n                x += dx[d % 4]\n                y += dy[d % 4]\n                res[x][y] = p\n                p += 1\n            m, n = n, m - 1\n        return res\n```"
+}

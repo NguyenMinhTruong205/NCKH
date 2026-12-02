@@ -1,0 +1,14 @@
+{
+  "method": "longestPalindrome",
+  "inputs": [
+    [
+      "abcabcbb"
+    ],
+    [
+      "bbbbb"
+    ],
+    [
+      "pwwkew"
+    ]
+  ]
+}

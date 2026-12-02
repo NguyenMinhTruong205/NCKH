@@ -1,0 +1,3 @@
+{
+  "response": "**Nguyên nhân / giải thích:** Điều kiện '<' phải là '<='. Với số chính phương như x = 4, code cũ trả về 1 thay vì 2. Số bit cần duyệt tính theo x thay vì cố định 20.\n\n```python\nclass Solution:\n    def mySqrt(self, x: int) -> int:\n        sqrt = 0\n        for p in range((x.bit_length() + 1) // 2, -1, -1):\n            pw = 1 << p\n            if (sqrt + pw) * (sqrt + pw) <= x:\n                sqrt += pw\n        return sqrt\n```"
+}

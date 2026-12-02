@@ -1,0 +1,1 @@
+{"method": "divide", "inputs": [[5, 5], [2, 2], [9, 9]], "expected": [1, 1, 1]}

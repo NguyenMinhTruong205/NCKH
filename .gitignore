@@ -1,0 +1,6 @@
+﻿*_55_backup.csv
+*.zip
+Raw_Web/
+Goi_Nguoi_*.txt
+pipeline_log.txt
+__pycache__/

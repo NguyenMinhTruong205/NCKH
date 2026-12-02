@@ -1,0 +1,1 @@
+{"method": "minWindow", "inputs": [["abcabcbb", "abcabcbb"], ["bbbbb", "bbbbb"], ["pwwkew", "pwwkew"]], "expected": ["abcabcbb", "bbbbb", "pwwkew"]}

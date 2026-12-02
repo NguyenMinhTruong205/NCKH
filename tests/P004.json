@@ -1,0 +1,1 @@
+{"method": "longestCommonPrefix", "inputs": [[["flower", "flow", "flight"]], [["dog", "racecar", "car"]], [["a", "ab"]]], "expected": ["fl", "", "a"]}

@@ -1,0 +1,1 @@
+{"method": "isHappy", "inputs": [[5], [2], [9]], "expected": [false, false, false]}

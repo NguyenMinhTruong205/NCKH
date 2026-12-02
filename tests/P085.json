@@ -1,0 +1,1 @@
+{"method": "findSubstring", "inputs": [["abcabcbb", ["flower", "flow", "flight"]], ["bbbbb", ["dog", "racecar", "car"]], ["pwwkew", ["a", "ab"]]], "expected": [[], [], []]}

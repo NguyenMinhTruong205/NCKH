@@ -1,0 +1,1 @@
+{"method": "getPermutation", "inputs": [[5, 5], [2, 2], [9, 9]], "expected": ["12534", "21", "123457869"]}
