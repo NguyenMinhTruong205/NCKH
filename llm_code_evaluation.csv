@@ -1,0 +1,301 @@
+﻿Problem_ID,Language,Difficulty,Topic,Issue_Type,LOC,AI_Model,Debug_Score,Explain_Score,Optimize_Score,Overall_Result
+P001,Python,Easy,Array/String,Syntax Error,11,ChatGPT,5,4,5,Effective
+P001,Python,Easy,Array/String,Syntax Error,11,Gemini,5,5,4,Effective
+P001,Python,Easy,Array/String,Syntax Error,11,Claude,5,5,4,Effective
+P002,Python,Easy,Math/Bit,Logic Error,8,ChatGPT,5,5,4,Effective
+P002,Python,Easy,Math/Bit,Logic Error,8,Gemini,5,4,5,Effective
+P002,Python,Easy,Math/Bit,Logic Error,8,Claude,4,5,4,Effective
+P003,Python,Easy,Math/Bit,Suboptimal Code,27,ChatGPT,5,5,5,Effective
+P003,Python,Easy,Math/Bit,Suboptimal Code,27,Gemini,5,4,3,Effective
+P003,Python,Easy,Math/Bit,Suboptimal Code,27,Claude,5,5,4,Effective
+P004,Python,Easy,Array/String,Syntax Error,31,ChatGPT,5,5,4,Effective
+P004,Python,Easy,Array/String,Syntax Error,31,Gemini,5,4,4,Effective
+P004,Python,Easy,Array/String,Syntax Error,31,Claude,5,5,4,Effective
+P005,Python,Easy,Array/String,Logic Error,19,ChatGPT,4,4,4,Effective
+P005,Python,Easy,Array/String,Logic Error,19,Gemini,5,5,5,Effective
+P005,Python,Easy,Array/String,Logic Error,19,Claude,5,5,5,Effective
+P006,Python,Easy,Linked List/Tree,Suboptimal Code,22,ChatGPT,5,5,5,Effective
+P006,Python,Easy,Linked List/Tree,Suboptimal Code,22,Gemini,4,4,3,Ineffective
+P006,Python,Easy,Linked List/Tree,Suboptimal Code,22,Claude,5,5,4,Effective
+P007,Python,Easy,Array/String,Syntax Error,9,ChatGPT,5,5,4,Effective
+P007,Python,Easy,Array/String,Syntax Error,9,Gemini,5,5,4,Effective
+P007,Python,Easy,Array/String,Syntax Error,9,Claude,5,4,5,Effective
+P008,Python,Easy,Array/String,Logic Error,8,ChatGPT,5,5,4,Effective
+P008,Python,Easy,Array/String,Logic Error,8,Gemini,5,5,5,Effective
+P008,Python,Easy,Array/String,Logic Error,8,Claude,3,5,4,Effective
+P009,Python,Easy,Array/String,Suboptimal Code,25,ChatGPT,5,5,5,Effective
+P009,Python,Easy,Array/String,Suboptimal Code,25,Gemini,5,5,4,Effective
+P009,Python,Easy,Array/String,Suboptimal Code,25,Claude,3,5,5,Effective
+P010,Python,Easy,Sorting/Searching,Syntax Error,14,ChatGPT,5,5,5,Effective
+P010,Python,Easy,Sorting/Searching,Syntax Error,14,Gemini,5,4,4,Effective
+P010,Python,Easy,Sorting/Searching,Syntax Error,14,Claude,5,5,4,Effective
+P011,Python,Easy,Array/String,Logic Error,11,ChatGPT,5,5,5,Effective
+P011,Python,Easy,Array/String,Logic Error,11,Gemini,5,5,4,Effective
+P011,Python,Easy,Array/String,Logic Error,11,Claude,4,5,5,Effective
+P012,Python,Easy,Math/Bit,Suboptimal Code,20,ChatGPT,5,4,5,Effective
+P012,Python,Easy,Math/Bit,Suboptimal Code,20,Gemini,5,5,3,Effective
+P012,Python,Easy,Math/Bit,Suboptimal Code,20,Claude,5,4,4,Effective
+P013,Python,Easy,Math/Bit,Syntax Error,18,ChatGPT,5,5,4,Effective
+P013,Python,Easy,Math/Bit,Syntax Error,18,Gemini,5,5,4,Effective
+P013,Python,Easy,Math/Bit,Syntax Error,18,Claude,5,4,4,Effective
+P014,Python,Easy,Sorting/Searching,Logic Error,8,ChatGPT,5,5,4,Effective
+P014,Python,Easy,Sorting/Searching,Logic Error,8,Gemini,4,5,3,Effective
+P014,Python,Easy,Sorting/Searching,Logic Error,8,Claude,5,5,4,Effective
+P015,Python,Easy,Dynamic Programming,Suboptimal Code,14,ChatGPT,4,4,4,Effective
+P015,Python,Easy,Dynamic Programming,Suboptimal Code,14,Gemini,5,5,4,Effective
+P015,Python,Easy,Dynamic Programming,Suboptimal Code,14,Claude,3,4,4,Ineffective
+P016,Python,Easy,Linked List/Tree,Syntax Error,14,ChatGPT,4,5,4,Effective
+P016,Python,Easy,Linked List/Tree,Syntax Error,14,Gemini,5,4,5,Effective
+P016,Python,Easy,Linked List/Tree,Syntax Error,14,Claude,5,5,5,Effective
+P017,Python,Easy,Sorting/Searching,Logic Error,5,ChatGPT,4,5,5,Effective
+P017,Python,Easy,Sorting/Searching,Logic Error,5,Gemini,4,5,4,Effective
+P017,Python,Easy,Sorting/Searching,Logic Error,5,Claude,4,5,5,Effective
+P018,Python,Easy,Graph/Backtracking,Suboptimal Code,15,ChatGPT,4,5,4,Effective
+P018,Python,Easy,Graph/Backtracking,Suboptimal Code,15,Gemini,5,5,3,Effective
+P018,Python,Easy,Graph/Backtracking,Suboptimal Code,15,Claude,4,5,5,Effective
+P019,Python,Easy,Graph/Backtracking,Syntax Error,8,ChatGPT,5,5,4,Effective
+P019,Python,Easy,Graph/Backtracking,Syntax Error,8,Gemini,4,5,5,Effective
+P019,Python,Easy,Graph/Backtracking,Syntax Error,8,Claude,5,5,5,Effective
+P020,Python,Easy,Graph/Backtracking,Logic Error,12,ChatGPT,4,5,4,Effective
+P020,Python,Easy,Graph/Backtracking,Logic Error,12,Gemini,4,5,4,Effective
+P020,Python,Easy,Graph/Backtracking,Logic Error,12,Claude,5,5,4,Effective
+P021,Python,Easy,Graph/Backtracking,Suboptimal Code,28,ChatGPT,5,5,4,Effective
+P021,Python,Easy,Graph/Backtracking,Suboptimal Code,28,Gemini,3,4,5,Effective
+P021,Python,Easy,Graph/Backtracking,Suboptimal Code,28,Claude,4,5,5,Effective
+P022,Python,Easy,Linked List/Tree,Syntax Error,18,ChatGPT,5,5,5,Effective
+P022,Python,Easy,Linked List/Tree,Syntax Error,18,Gemini,4,5,5,Effective
+P022,Python,Easy,Linked List/Tree,Syntax Error,18,Claude,5,4,5,Effective
+P023,Python,Easy,Graph/Backtracking,Logic Error,9,ChatGPT,5,4,2,Ineffective
+P023,Python,Easy,Graph/Backtracking,Logic Error,9,Gemini,5,4,4,Effective
+P023,Python,Easy,Graph/Backtracking,Logic Error,9,Claude,4,5,4,Effective
+P024,Python,Easy,Graph/Backtracking,Suboptimal Code,17,ChatGPT,4,5,3,Effective
+P024,Python,Easy,Graph/Backtracking,Suboptimal Code,17,Gemini,5,5,4,Effective
+P024,Python,Easy,Graph/Backtracking,Suboptimal Code,17,Claude,4,5,4,Effective
+P025,Python,Easy,Graph/Backtracking,Syntax Error,12,ChatGPT,5,4,4,Effective
+P025,Python,Easy,Graph/Backtracking,Syntax Error,12,Gemini,5,5,4,Effective
+P025,Python,Easy,Graph/Backtracking,Syntax Error,12,Claude,5,5,4,Effective
+P026,Python,Easy,Dynamic Programming,Logic Error,12,ChatGPT,5,5,5,Effective
+P026,Python,Easy,Dynamic Programming,Logic Error,12,Gemini,5,5,5,Effective
+P026,Python,Easy,Dynamic Programming,Logic Error,12,Claude,4,5,4,Effective
+P027,Python,Easy,Dynamic Programming,Suboptimal Code,18,ChatGPT,3,4,4,Ineffective
+P027,Python,Easy,Dynamic Programming,Suboptimal Code,18,Gemini,3,5,5,Effective
+P027,Python,Easy,Dynamic Programming,Suboptimal Code,18,Claude,5,5,4,Effective
+P028,Python,Easy,Dynamic Programming,Syntax Error,8,ChatGPT,5,5,4,Effective
+P028,Python,Easy,Dynamic Programming,Syntax Error,8,Gemini,5,5,3,Effective
+P028,Python,Easy,Dynamic Programming,Syntax Error,8,Claude,5,5,5,Effective
+P029,Python,Easy,Array/String,Logic Error,4,ChatGPT,5,5,4,Effective
+P029,Python,Easy,Array/String,Logic Error,4,Gemini,5,5,4,Effective
+P029,Python,Easy,Array/String,Logic Error,4,Claude,4,5,4,Effective
+P030,Python,Easy,Math/Bit,Suboptimal Code,14,ChatGPT,5,5,5,Effective
+P030,Python,Easy,Math/Bit,Suboptimal Code,14,Gemini,3,5,4,Effective
+P030,Python,Easy,Math/Bit,Suboptimal Code,14,Claude,4,4,3,Ineffective
+P031,Python,Easy,Linked List/Tree,Syntax Error,10,ChatGPT,5,5,4,Effective
+P031,Python,Easy,Linked List/Tree,Syntax Error,10,Gemini,5,5,4,Effective
+P031,Python,Easy,Linked List/Tree,Syntax Error,10,Claude,5,5,4,Effective
+P032,Python,Easy,Graph/Backtracking,Logic Error,7,ChatGPT,4,5,4,Effective
+P032,Python,Easy,Graph/Backtracking,Logic Error,7,Gemini,4,4,5,Effective
+P032,Python,Easy,Graph/Backtracking,Logic Error,7,Claude,4,4,4,Effective
+P033,Python,Easy,Graph/Backtracking,Suboptimal Code,15,ChatGPT,4,4,5,Effective
+P033,Python,Easy,Graph/Backtracking,Suboptimal Code,15,Gemini,5,5,5,Effective
+P033,Python,Easy,Graph/Backtracking,Suboptimal Code,15,Claude,5,5,4,Effective
+P034,Python,Easy,Linked List/Tree,Syntax Error,16,ChatGPT,5,5,5,Effective
+P034,Python,Easy,Linked List/Tree,Syntax Error,16,Gemini,5,5,4,Effective
+P034,Python,Easy,Linked List/Tree,Syntax Error,16,Claude,4,4,5,Effective
+P035,Python,Easy,Math/Bit,Logic Error,9,ChatGPT,5,5,5,Effective
+P035,Python,Easy,Math/Bit,Logic Error,9,Gemini,3,5,3,Ineffective
+P035,Python,Easy,Math/Bit,Logic Error,9,Claude,4,5,3,Effective
+P036,Python,Easy,Sorting/Searching,Suboptimal Code,21,ChatGPT,4,5,4,Effective
+P036,Python,Easy,Sorting/Searching,Suboptimal Code,21,Gemini,5,5,4,Effective
+P036,Python,Easy,Sorting/Searching,Suboptimal Code,21,Claude,5,5,3,Effective
+P037,Python,Easy,Math/Bit,Syntax Error,6,ChatGPT,5,5,4,Effective
+P037,Python,Easy,Math/Bit,Syntax Error,6,Gemini,5,4,5,Effective
+P037,Python,Easy,Math/Bit,Syntax Error,6,Claude,5,4,5,Effective
+P038,Python,Easy,Math/Bit,Logic Error,3,ChatGPT,4,5,4,Effective
+P038,Python,Easy,Math/Bit,Logic Error,3,Gemini,4,5,5,Effective
+P038,Python,Easy,Math/Bit,Logic Error,3,Claude,4,5,5,Effective
+P039,Python,Easy,Math/Bit,Suboptimal Code,13,ChatGPT,4,4,5,Effective
+P039,Python,Easy,Math/Bit,Suboptimal Code,13,Gemini,4,5,3,Effective
+P039,Python,Easy,Math/Bit,Suboptimal Code,13,Claude,5,4,4,Effective
+P040,Python,Easy,Math/Bit,Syntax Error,14,ChatGPT,4,5,3,Effective
+P040,Python,Easy,Math/Bit,Syntax Error,14,Gemini,5,5,4,Effective
+P040,Python,Easy,Math/Bit,Syntax Error,14,Claude,5,5,4,Effective
+P041,Python,Medium,Linked List/Tree,Logic Error,18,ChatGPT,4,5,4,Effective
+P041,Python,Medium,Linked List/Tree,Logic Error,18,Gemini,4,5,4,Effective
+P041,Python,Medium,Linked List/Tree,Logic Error,18,Claude,4,4,5,Effective
+P042,Python,Medium,Array/String,Suboptimal Code,23,ChatGPT,4,4,4,Effective
+P042,Python,Medium,Array/String,Suboptimal Code,23,Gemini,5,4,3,Effective
+P042,Python,Medium,Array/String,Suboptimal Code,23,Claude,4,4,2,Ineffective
+P043,Python,Medium,Dynamic Programming,Syntax Error,23,ChatGPT,4,5,2,Ineffective
+P043,Python,Medium,Dynamic Programming,Syntax Error,23,Gemini,5,4,3,Effective
+P043,Python,Medium,Dynamic Programming,Syntax Error,23,Claude,4,4,5,Effective
+P044,Python,Medium,Array/String,Logic Error,23,ChatGPT,3,5,5,Effective
+P044,Python,Medium,Array/String,Logic Error,23,Gemini,4,5,4,Effective
+P044,Python,Medium,Array/String,Logic Error,23,Claude,4,5,3,Effective
+P045,Python,Medium,Math/Bit,Suboptimal Code,24,ChatGPT,3,4,3,Ineffective
+P045,Python,Medium,Math/Bit,Suboptimal Code,24,Gemini,3,5,3,Ineffective
+P045,Python,Medium,Math/Bit,Suboptimal Code,24,Claude,3,5,3,Ineffective
+P046,Python,Medium,Array/String,Syntax Error,29,ChatGPT,4,4,3,Ineffective
+P046,Python,Medium,Array/String,Syntax Error,29,Gemini,4,4,3,Ineffective
+P046,Python,Medium,Array/String,Syntax Error,29,Claude,5,4,3,Effective
+P047,Python,Medium,Array/String,Logic Error,16,ChatGPT,4,4,4,Effective
+P047,Python,Medium,Array/String,Logic Error,16,Gemini,4,4,3,Ineffective
+P047,Python,Medium,Array/String,Logic Error,16,Claude,4,5,4,Effective
+P048,Python,Medium,Math/Bit,Suboptimal Code,50,ChatGPT,3,3,4,Ineffective
+P048,Python,Medium,Math/Bit,Suboptimal Code,50,Gemini,4,5,3,Effective
+P048,Python,Medium,Math/Bit,Suboptimal Code,50,Claude,3,4,5,Effective
+P049,Python,Medium,Sorting/Searching,Syntax Error,24,ChatGPT,4,4,4,Effective
+P049,Python,Medium,Sorting/Searching,Syntax Error,24,Gemini,4,4,4,Effective
+P049,Python,Medium,Sorting/Searching,Syntax Error,24,Claude,5,4,4,Effective
+P050,Python,Medium,Sorting/Searching,Logic Error,23,ChatGPT,4,4,4,Effective
+P050,Python,Medium,Sorting/Searching,Logic Error,23,Gemini,4,5,4,Effective
+P050,Python,Medium,Sorting/Searching,Logic Error,23,Claude,3,5,4,Effective
+P051,Python,Medium,Graph/Backtracking,Suboptimal Code,33,ChatGPT,4,3,5,Effective
+P051,Python,Medium,Graph/Backtracking,Suboptimal Code,33,Gemini,4,4,3,Ineffective
+P051,Python,Medium,Graph/Backtracking,Suboptimal Code,33,Claude,3,4,3,Ineffective
+P052,Python,Medium,Sorting/Searching,Syntax Error,24,ChatGPT,5,5,4,Effective
+P052,Python,Medium,Sorting/Searching,Syntax Error,24,Gemini,5,4,4,Effective
+P052,Python,Medium,Sorting/Searching,Syntax Error,24,Claude,4,4,4,Effective
+P053,Python,Medium,Linked List/Tree,Logic Error,13,ChatGPT,5,5,5,Effective
+P053,Python,Medium,Linked List/Tree,Logic Error,13,Gemini,4,4,4,Effective
+P053,Python,Medium,Linked List/Tree,Logic Error,13,Claude,4,4,4,Effective
+P054,Python,Medium,Dynamic Programming,Suboptimal Code,21,ChatGPT,4,3,4,Ineffective
+P054,Python,Medium,Dynamic Programming,Suboptimal Code,21,Gemini,5,4,5,Effective
+P054,Python,Medium,Dynamic Programming,Suboptimal Code,21,Claude,5,4,4,Effective
+P055,Python,Medium,Linked List/Tree,Syntax Error,8,ChatGPT,4,4,4,Effective
+P055,Python,Medium,Linked List/Tree,Syntax Error,8,Gemini,4,4,5,Effective
+P055,Python,Medium,Linked List/Tree,Syntax Error,8,Claude,4,4,3,Ineffective
+P056,Python,Medium,Math/Bit,Logic Error,16,ChatGPT,4,4,3,Ineffective
+P056,Python,Medium,Math/Bit,Logic Error,16,Gemini,3,4,4,Ineffective
+P056,Python,Medium,Math/Bit,Logic Error,16,Claude,4,4,3,Ineffective
+P057,Python,Medium,Array/String,Suboptimal Code,20,ChatGPT,4,4,4,Effective
+P057,Python,Medium,Array/String,Suboptimal Code,20,Gemini,3,5,3,Ineffective
+P057,Python,Medium,Array/String,Suboptimal Code,20,Claude,4,5,3,Effective
+P058,Python,Medium,Sorting/Searching,Syntax Error,21,ChatGPT,4,3,3,Ineffective
+P058,Python,Medium,Sorting/Searching,Syntax Error,21,Gemini,4,5,3,Effective
+P058,Python,Medium,Sorting/Searching,Syntax Error,21,Claude,5,5,4,Effective
+P059,Python,Medium,Sorting/Searching,Logic Error,25,ChatGPT,4,4,4,Effective
+P059,Python,Medium,Sorting/Searching,Logic Error,25,Gemini,4,4,3,Ineffective
+P059,Python,Medium,Sorting/Searching,Logic Error,25,Claude,4,3,4,Ineffective
+P060,Python,Medium,Array/String,Suboptimal Code,29,ChatGPT,4,4,5,Effective
+P060,Python,Medium,Array/String,Suboptimal Code,29,Gemini,4,3,4,Ineffective
+P060,Python,Medium,Array/String,Suboptimal Code,29,Claude,4,4,4,Effective
+P061,Python,Medium,Array/String,Syntax Error,16,ChatGPT,4,4,4,Effective
+P061,Python,Medium,Array/String,Syntax Error,16,Gemini,4,4,3,Ineffective
+P061,Python,Medium,Array/String,Syntax Error,16,Claude,4,5,3,Effective
+P062,Python,Medium,Graph/Backtracking,Logic Error,14,ChatGPT,4,4,4,Effective
+P062,Python,Medium,Graph/Backtracking,Logic Error,14,Gemini,5,4,4,Effective
+P062,Python,Medium,Graph/Backtracking,Logic Error,14,Claude,5,4,2,Ineffective
+P063,Python,Medium,Graph/Backtracking,Suboptimal Code,24,ChatGPT,4,5,4,Effective
+P063,Python,Medium,Graph/Backtracking,Suboptimal Code,24,Gemini,4,5,3,Effective
+P063,Python,Medium,Graph/Backtracking,Suboptimal Code,24,Claude,4,5,4,Effective
+P064,Python,Medium,Math/Bit,Syntax Error,42,ChatGPT,4,5,4,Effective
+P064,Python,Medium,Math/Bit,Syntax Error,42,Gemini,4,5,3,Effective
+P064,Python,Medium,Math/Bit,Syntax Error,42,Claude,4,4,4,Effective
+P065,Python,Medium,Dynamic Programming,Logic Error,14,ChatGPT,3,4,3,Ineffective
+P065,Python,Medium,Dynamic Programming,Logic Error,14,Gemini,4,5,3,Effective
+P065,Python,Medium,Dynamic Programming,Logic Error,14,Claude,3,4,4,Ineffective
+P066,Python,Medium,Graph/Backtracking,Suboptimal Code,18,ChatGPT,4,4,3,Ineffective
+P066,Python,Medium,Graph/Backtracking,Suboptimal Code,18,Gemini,5,5,4,Effective
+P066,Python,Medium,Graph/Backtracking,Suboptimal Code,18,Claude,4,4,4,Effective
+P067,Python,Medium,Graph/Backtracking,Syntax Error,14,ChatGPT,5,4,3,Effective
+P067,Python,Medium,Graph/Backtracking,Syntax Error,14,Gemini,5,4,4,Effective
+P067,Python,Medium,Graph/Backtracking,Syntax Error,14,Claude,3,5,4,Effective
+P068,Python,Medium,Math/Bit,Logic Error,13,ChatGPT,4,5,3,Effective
+P068,Python,Medium,Math/Bit,Logic Error,13,Gemini,3,4,3,Ineffective
+P068,Python,Medium,Math/Bit,Logic Error,13,Claude,4,5,5,Effective
+P069,Python,Medium,Sorting/Searching,Suboptimal Code,25,ChatGPT,4,5,5,Effective
+P069,Python,Medium,Sorting/Searching,Suboptimal Code,25,Gemini,3,5,3,Ineffective
+P069,Python,Medium,Sorting/Searching,Suboptimal Code,25,Claude,4,5,4,Effective
+P070,Python,Medium,Math/Bit,Syntax Error,11,ChatGPT,5,4,4,Effective
+P070,Python,Medium,Math/Bit,Syntax Error,11,Gemini,5,4,4,Effective
+P070,Python,Medium,Math/Bit,Syntax Error,11,Claude,5,4,4,Effective
+P071,Python,Medium,Dynamic Programming,Logic Error,10,ChatGPT,4,4,4,Effective
+P071,Python,Medium,Dynamic Programming,Logic Error,10,Gemini,3,4,3,Ineffective
+P071,Python,Medium,Dynamic Programming,Logic Error,10,Claude,4,4,5,Effective
+P072,Python,Medium,Array/String,Suboptimal Code,24,ChatGPT,4,3,3,Ineffective
+P072,Python,Medium,Array/String,Suboptimal Code,24,Gemini,4,4,3,Ineffective
+P072,Python,Medium,Array/String,Suboptimal Code,24,Claude,3,5,4,Effective
+P073,Python,Medium,Dynamic Programming,Syntax Error,8,ChatGPT,4,4,4,Effective
+P073,Python,Medium,Dynamic Programming,Syntax Error,8,Gemini,5,4,3,Effective
+P073,Python,Medium,Dynamic Programming,Syntax Error,8,Claude,4,5,4,Effective
+P074,Python,Medium,Sorting/Searching,Logic Error,12,ChatGPT,4,5,3,Effective
+P074,Python,Medium,Sorting/Searching,Logic Error,12,Gemini,4,4,3,Ineffective
+P074,Python,Medium,Sorting/Searching,Logic Error,12,Claude,5,5,3,Effective
+P075,Python,Medium,Array/String,Suboptimal Code,22,ChatGPT,4,4,4,Effective
+P075,Python,Medium,Array/String,Suboptimal Code,22,Gemini,3,4,3,Ineffective
+P075,Python,Medium,Array/String,Suboptimal Code,22,Claude,3,3,5,Ineffective
+P076,Python,Medium,Array/String,Syntax Error,17,ChatGPT,4,4,3,Ineffective
+P076,Python,Medium,Array/String,Syntax Error,17,Gemini,4,5,4,Effective
+P076,Python,Medium,Array/String,Syntax Error,17,Claude,5,4,5,Effective
+P077,Python,Medium,Linked List/Tree,Logic Error,22,ChatGPT,3,4,5,Effective
+P077,Python,Medium,Linked List/Tree,Logic Error,22,Gemini,4,4,4,Effective
+P077,Python,Medium,Linked List/Tree,Logic Error,22,Claude,3,5,4,Effective
+P078,Python,Medium,Dynamic Programming,Suboptimal Code,20,ChatGPT,4,3,4,Ineffective
+P078,Python,Medium,Dynamic Programming,Suboptimal Code,20,Gemini,3,5,3,Ineffective
+P078,Python,Medium,Dynamic Programming,Suboptimal Code,20,Claude,3,5,3,Ineffective
+P079,Python,Medium,Dynamic Programming,Syntax Error,19,ChatGPT,4,3,4,Ineffective
+P079,Python,Medium,Dynamic Programming,Syntax Error,19,Gemini,4,4,4,Effective
+P079,Python,Medium,Dynamic Programming,Syntax Error,19,Claude,3,5,5,Effective
+P080,Python,Medium,Dynamic Programming,Logic Error,16,ChatGPT,4,5,4,Effective
+P080,Python,Medium,Dynamic Programming,Logic Error,16,Gemini,3,4,4,Ineffective
+P080,Python,Medium,Dynamic Programming,Logic Error,16,Claude,4,4,4,Effective
+P081,Python,Hard,Sorting/Searching,Suboptimal Code,37,ChatGPT,4,3,2,Ineffective
+P081,Python,Hard,Sorting/Searching,Suboptimal Code,37,Gemini,4,4,3,Ineffective
+P081,Python,Hard,Sorting/Searching,Suboptimal Code,37,Claude,3,4,3,Ineffective
+P082,Python,Hard,Dynamic Programming,Syntax Error,21,ChatGPT,3,4,3,Ineffective
+P082,Python,Hard,Dynamic Programming,Syntax Error,21,Gemini,4,4,3,Ineffective
+P082,Python,Hard,Dynamic Programming,Syntax Error,21,Claude,4,3,2,Ineffective
+P083,Python,Hard,Linked List/Tree,Logic Error,24,ChatGPT,4,4,3,Ineffective
+P083,Python,Hard,Linked List/Tree,Logic Error,24,Gemini,2,4,3,Ineffective
+P083,Python,Hard,Linked List/Tree,Logic Error,24,Claude,5,4,3,Effective
+P084,Python,Hard,Linked List/Tree,Suboptimal Code,28,ChatGPT,4,5,4,Effective
+P084,Python,Hard,Linked List/Tree,Suboptimal Code,28,Gemini,3,3,5,Ineffective
+P084,Python,Hard,Linked List/Tree,Suboptimal Code,28,Claude,3,4,3,Ineffective
+P085,Python,Hard,Array/String,Syntax Error,27,ChatGPT,3,4,2,Ineffective
+P085,Python,Hard,Array/String,Syntax Error,27,Gemini,4,3,3,Ineffective
+P085,Python,Hard,Array/String,Syntax Error,27,Claude,3,3,5,Ineffective
+P086,Python,Hard,Dynamic Programming,Logic Error,15,ChatGPT,3,4,3,Ineffective
+P086,Python,Hard,Dynamic Programming,Logic Error,15,Gemini,4,4,3,Ineffective
+P086,Python,Hard,Dynamic Programming,Logic Error,15,Claude,3,5,3,Ineffective
+P087,Python,Hard,Graph/Backtracking,Suboptimal Code,43,ChatGPT,3,3,2,Ineffective
+P087,Python,Hard,Graph/Backtracking,Suboptimal Code,43,Gemini,3,3,4,Ineffective
+P087,Python,Hard,Graph/Backtracking,Suboptimal Code,43,Claude,3,3,4,Ineffective
+P088,Python,Hard,Array/String,Syntax Error,8,ChatGPT,5,5,4,Effective
+P088,Python,Hard,Array/String,Syntax Error,8,Gemini,5,4,5,Effective
+P088,Python,Hard,Array/String,Syntax Error,8,Claude,4,4,2,Ineffective
+P089,Python,Hard,Dynamic Programming,Logic Error,20,ChatGPT,4,4,4,Effective
+P089,Python,Hard,Dynamic Programming,Logic Error,20,Gemini,3,3,3,Ineffective
+P089,Python,Hard,Dynamic Programming,Logic Error,20,Claude,4,3,3,Ineffective
+P090,Python,Hard,Dynamic Programming,Suboptimal Code,37,ChatGPT,3,4,4,Ineffective
+P090,Python,Hard,Dynamic Programming,Suboptimal Code,37,Gemini,3,3,1,Ineffective
+P090,Python,Hard,Dynamic Programming,Suboptimal Code,37,Claude,3,3,4,Ineffective
+P091,Python,Hard,Graph/Backtracking,Syntax Error,21,ChatGPT,5,4,4,Effective
+P091,Python,Hard,Graph/Backtracking,Syntax Error,21,Gemini,3,4,2,Ineffective
+P091,Python,Hard,Graph/Backtracking,Syntax Error,21,Claude,4,3,3,Ineffective
+P092,Python,Hard,Graph/Backtracking,Logic Error,17,ChatGPT,3,4,3,Ineffective
+P092,Python,Hard,Graph/Backtracking,Logic Error,17,Gemini,4,3,3,Ineffective
+P092,Python,Hard,Graph/Backtracking,Logic Error,17,Claude,3,5,4,Effective
+P093,Python,Hard,Math/Bit,Suboptimal Code,26,ChatGPT,4,4,4,Effective
+P093,Python,Hard,Math/Bit,Suboptimal Code,26,Gemini,3,3,5,Ineffective
+P093,Python,Hard,Math/Bit,Suboptimal Code,26,Claude,4,4,5,Effective
+P094,Python,Hard,Array/String,Syntax Error,35,ChatGPT,4,4,3,Ineffective
+P094,Python,Hard,Array/String,Syntax Error,35,Gemini,3,4,3,Ineffective
+P094,Python,Hard,Array/String,Syntax Error,35,Claude,4,4,3,Ineffective
+P095,Python,Hard,Array/String,Logic Error,26,ChatGPT,5,3,2,Ineffective
+P095,Python,Hard,Array/String,Logic Error,26,Gemini,4,4,3,Ineffective
+P095,Python,Hard,Array/String,Logic Error,26,Claude,4,3,4,Ineffective
+P096,Python,Hard,Array/String,Suboptimal Code,83,ChatGPT,4,4,3,Ineffective
+P096,Python,Hard,Array/String,Suboptimal Code,83,Gemini,4,3,3,Ineffective
+P096,Python,Hard,Array/String,Suboptimal Code,83,Claude,4,3,3,Ineffective
+P097,Python,Hard,Dynamic Programming,Syntax Error,37,ChatGPT,4,3,3,Ineffective
+P097,Python,Hard,Dynamic Programming,Syntax Error,37,Gemini,3,3,3,Ineffective
+P097,Python,Hard,Dynamic Programming,Syntax Error,37,Claude,4,3,3,Ineffective
+P098,Python,Hard,Dynamic Programming,Logic Error,25,ChatGPT,4,5,4,Effective
+P098,Python,Hard,Dynamic Programming,Logic Error,25,Gemini,3,4,3,Ineffective
+P098,Python,Hard,Dynamic Programming,Logic Error,25,Claude,4,4,3,Ineffective
+P099,Python,Hard,Dynamic Programming,Suboptimal Code,23,ChatGPT,2,4,3,Ineffective
+P099,Python,Hard,Dynamic Programming,Suboptimal Code,23,Gemini,3,4,3,Ineffective
+P099,Python,Hard,Dynamic Programming,Suboptimal Code,23,Claude,4,3,3,Ineffective
+P100,Python,Hard,Dynamic Programming,Syntax Error,16,ChatGPT,4,4,4,Effective
+P100,Python,Hard,Dynamic Programming,Syntax Error,16,Gemini,3,3,4,Ineffective
+P100,Python,Hard,Dynamic Programming,Syntax Error,16,Claude,4,3,3,Ineffective
